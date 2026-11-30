@@ -122,7 +122,7 @@ const Map<String, int> _layers = <String, int>{
 const int _appsLayer = 10;
 
 /// Test support: packages for other packages' suites (built on
-/// `flutter_test`, or pure Dart like `tom_text_testing`). Any package may take one as a dev_dependency, also a lower one
+/// `flutter_test`, or pure Dart like `tom_resource_testing`). Any package may take one as a dev_dependency, also a lower one
 /// (`tom_forge_ui`'s suites run the harness built on `tom_forge_ui`); as a
 /// dependency they follow the layers like every other package.
 const Set<String> _testSupport = <String>{
@@ -137,7 +137,7 @@ const Set<String> _testSupport = <String>{
   // Tom Core's test support for internationalised packages (a package's
   // texts under a scope, the coverage check; workspace guideline i18n.md):
   // pure Dart on tom_core_kernel, a dev dependency of any package with texts.
-  'tom_text_testing',
+  'tom_resource_testing',
 };
 
 /// The plugin packages of a layer-2 component, each with its component: a
