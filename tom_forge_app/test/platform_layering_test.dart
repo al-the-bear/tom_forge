@@ -541,6 +541,10 @@ void main() {
         'flutter_lints',
         'tom_file_system',
         'tom_editors_shared',
+        // The coverage checks of its resource files and the grades its
+        // tests install (workspace guideline ui_authorization.md section 8):
+        // pure Dart on tom_core_kernel, which the kit already brings.
+        'tom_resource_testing',
       };
       expect(
         {
