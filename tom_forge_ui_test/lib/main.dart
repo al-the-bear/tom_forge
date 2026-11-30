@@ -44,7 +44,11 @@ final ForgeShellComponents _desktopComponents = forgeTerminalComponents
     .mergedWith(forgePlatformSecretComponents)
     .mergedWith(forgeDesktopHostComponents);
 
-void main(List<String> args) {
+Future<void> main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // The texts every component reads when it is constructed (buildkit
+  // :tom-resources, from the mounts in buildkit.yaml).
+  await forgeInstallTextResources('assets/resources/tom_forge_ui_test_en.json');
   // CLI bypass: pass workspace path as first argument to skip welcome dialog.
   final initialWorkspacePath =
       args.isNotEmpty && Directory(args.first).existsSync() ? args.first : null;
@@ -109,7 +113,8 @@ class _ForgeTestLauncherState extends State<ForgeTestLauncher> {
     // Register modules
     final registry = shell.modules as DefaultModuleRegistry;
 
-    final shellModule = TomForgeShellModule();
+    // Constructed in the scope its texts are mounted under (buildkit.yaml).
+    final shellModule = forgeInScope('shell', TomForgeShellModule.new);
     shellModule.activate(shell);
     registry.register(shellModule);
 

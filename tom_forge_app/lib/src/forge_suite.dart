@@ -50,6 +50,16 @@ import 'package:tom_highlight_js/tom_highlight_js.dart'
 import 'app.dart';
 import 'forge_app_module.dart';
 
+/// The asset of Tom Forge's assembled English texts (`buildkit
+/// :tom-resources`, from the mounts in `buildkit.yaml`), installed before
+/// the first widget.
+const String forgeAppTextResources = 'assets/resources/tom_forge_app_en.json';
+
+/// The scope the panel shell's module is constructed in, which
+/// `buildkit.yaml` mounts the shell's texts and authorization declarations
+/// under.
+const String forgeShellScope = 'shell';
+
 /// What a host adds to Tom Forge: modules activated and registered after
 /// Forge's own, and applications added after the tom_forge application.
 ///
@@ -447,7 +457,8 @@ Future<ForgeSuite> composeForgeSuite({
     navigatorKey: navigatorKey,
     workspaceRoot: workspaceRoot,
     modules: selected,
-    shellModule: TomForgeShellModule(),
+    // Constructed in the scope its texts are mounted under (buildkit.yaml).
+    shellModule: forgeInScope(forgeShellScope, TomForgeShellModule.new),
     appModule: appModule,
   );
   suite

@@ -480,6 +480,8 @@ class _TestOutlineProvider implements ForgeOutlineProvider {
 }
 
 class _MockEditor implements ForgeEditor {
+  @override
+  final ValueNotifier<bool> authorizationReadOnly = ValueNotifier(false);
   final _title = ValueNotifier<String>('Mock');
   final _titleExt = ValueNotifier<String?>(null);
   final _dirty = ValueNotifier<bool>(false);
