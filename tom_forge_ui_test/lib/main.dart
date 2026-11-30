@@ -125,8 +125,10 @@ class _ForgeTestLauncherState extends State<ForgeTestLauncher> {
     // Quick open, the command palette and the terminals' placement,
     // packages of their own.
     shell
-      ..registerModule(forgeQuickOpenModule())
-      ..registerModule(forgeCommandPaletteModule())
+      ..registerModule(forgeInScope('quickOpen', forgeQuickOpenModule))
+      ..registerModule(
+        forgeInScope('commandPalette', forgeCommandPaletteModule),
+      )
       ..registerModule(forgeTerminalModule());
 
     // Build application layout from module views

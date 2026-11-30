@@ -37,8 +37,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   );
   // The application's assembled texts (buildkit :tom-resources), installed
   // before every test as `main` installs them before the first widget. A
-  // suite that constructs the shell's module itself, outside the scope the
-  // application mounts it under, reads the shell's texts at the root too.
+  // suite that constructs a module itself, outside the scope the
+  // application mounts it under, reads every package's texts at the root
+  // too (merged section by section).
   final texts =
       jsonDecode(
             File(
@@ -47,10 +48,25 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
           )
           as Map<String, dynamic>;
   setUp(
-    () => forgeInstallTexts({
-      ...texts['shell'] as Map<String, dynamic>,
-      ...texts,
-    }),
+    () => forgeInstallTexts(
+      _merged(
+        texts.values.whereType<Map<String, dynamic>>().fold(
+          <String, dynamic>{},
+          _merged,
+        ),
+        texts,
+      ),
+    ),
   );
   await testMain();
 }
+
+/// [b] laid over [a], section by section.
+Map<String, dynamic> _merged(Map<String, dynamic> a, Map<String, dynamic> b) =>
+    {
+      ...a,
+      for (final MapEntry(:key, :value) in b.entries)
+        key: value is Map<String, dynamic> && a[key] is Map<String, dynamic>
+            ? _merged(a[key] as Map<String, dynamic>, value)
+            : value,
+    };

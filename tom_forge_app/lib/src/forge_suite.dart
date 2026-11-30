@@ -470,24 +470,27 @@ Future<ForgeSuite> composeForgeSuite({
         ? forgeProblemsViewModule()
         : null
     .._searchViewModule = has(ForgeSuiteModule.searchView)
-        ? forgeSearchViewModule(
-            workspaceRoot: appModule.workspaceRootUri.toFilePath(),
+        ? forgeInScope(
+            'search',
+            () => forgeSearchViewModule(
+              workspaceRoot: appModule.workspaceRootUri.toFilePath(),
+            ),
           )
         : null
     .._outlineViewModule = has(ForgeSuiteModule.outlineView)
-        ? forgeOutlineViewModule()
+        ? forgeInScope('outline', forgeOutlineViewModule)
         : null
     .._outputViewModule = has(ForgeSuiteModule.outputView)
         ? forgeOutputViewModule()
         : null
     .._revisionViewModule = has(ForgeSuiteModule.revisionView)
-        ? forgeRevisionViewModule()
+        ? forgeInScope('revisions', forgeRevisionViewModule)
         : null
     .._quickOpenModule = has(ForgeSuiteModule.quickOpen)
-        ? forgeQuickOpenModule()
+        ? forgeInScope('quickOpen', forgeQuickOpenModule)
         : null
     .._commandPaletteModule = has(ForgeSuiteModule.commandPalette)
-        ? forgeCommandPaletteModule()
+        ? forgeInScope('commandPalette', forgeCommandPaletteModule)
         : null
     .._terminalModule = has(ForgeSuiteModule.terminal)
         ? forgeTerminalModule()

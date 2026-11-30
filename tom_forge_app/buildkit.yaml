@@ -15,3 +15,14 @@ tom-resources:
     # The panel shell: its chrome, menus, dialogs and action titles.
     - scope: shell
       package: tom_forge_shell
+    # The panel-shell views (tom_forge forgeintl11).
+    - scope: search
+      package: tom_forge_search_view
+    - scope: outline
+      package: tom_forge_outline_view
+    - scope: revisions
+      package: tom_forge_revision_view
+    - scope: quickOpen
+      package: tom_forge_quick_open
+    - scope: commandPalette
+      package: tom_forge_command_palette

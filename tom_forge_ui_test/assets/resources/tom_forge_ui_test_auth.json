@@ -363,6 +363,37 @@
           ]
         }
       }
+    },
+    "search": {
+      "views": {
+        "searchView": {}
+      },
+      "search": {
+        "querySearchField": {},
+        "matchCaseIconButton": {},
+        "matchWordIconButton": {},
+        "useRegexIconButton": {},
+        "stopIconButton": {}
+      }
+    },
+    "outline": {
+      "views": {
+        "outlineView": {}
+      }
+    },
+    "quickOpen": {
+      "options": {
+        "matchCaseIconButton": {},
+        "matchWordIconButton": {},
+        "useRegexIconButton": {}
+      }
+    },
+    "commandPalette": {
+      "commands": {
+        "closePaletteAction": {},
+        "toggleLeftPanelAction": {},
+        "toggleRightPanelAction": {}
+      }
     }
   }
 }

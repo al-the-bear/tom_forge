@@ -828,5 +828,310 @@
         "text": "Could not save \"${name}\": ${reason}"
       }
     }
+  },
+  "search": {
+    "module": {
+      "nameText": {
+        "label": "Search"
+      }
+    },
+    "views": {
+      "searchGroupText": {
+        "label": "Search"
+      },
+      "searchView": {
+        "title": "Search",
+        "empty": "No results found"
+      }
+    },
+    "search": {
+      "querySearchField": {
+        "hint": "Search"
+      },
+      "matchCaseIconButton": {
+        "tooltip": "Match Case"
+      },
+      "matchWordIconButton": {
+        "tooltip": "Match Whole Word"
+      },
+      "useRegexIconButton": {
+        "tooltip": "Use Regular Expression"
+      },
+      "searchingMessage": {
+        "text": "${matches} matches in ${files} files (searching...)"
+      },
+      "resultsMessage": {
+        "text": "${matches} matches in ${files} files"
+      },
+      "errorMessage": {
+        "text": "Error: ${reason}"
+      },
+      "stopIconButton": {
+        "tooltip": "Stop Search"
+      },
+      "typeToSearchText": {
+        "label": "Type to search"
+      }
+    }
+  },
+  "outline": {
+    "module": {
+      "nameText": {
+        "label": "Outline"
+      }
+    },
+    "views": {
+      "outlineGroupText": {
+        "label": "Outline"
+      },
+      "outlineView": {
+        "title": "Outline",
+        "empty": "No outline available"
+      }
+    }
+  },
+  "revisions": {
+    "module": {
+      "nameText": {
+        "label": "Revisions"
+      }
+    },
+    "views": {
+      "explorerGroupText": {
+        "label": "Explorer"
+      },
+      "revisionsView": {
+        "title": "Revisions"
+      }
+    },
+    "revisions": {
+      "noFileText": {
+        "label": "No file selected"
+      },
+      "noRevisionsText": {
+        "label": "No revisions"
+      },
+      "restoreIconButton": {
+        "tooltip": "Replace current file with this revision"
+      },
+      "openMenuItem": {
+        "label": "Open in editor"
+      },
+      "restoreMenuItem": {
+        "label": "Replace current file"
+      },
+      "deleteMenuItem": {
+        "label": "Delete revision"
+      }
+    }
+  },
+  "quickOpen": {
+    "module": {
+      "nameText": {
+        "label": "Quick Open"
+      }
+    },
+    "settings": {
+      "themeModeText": {
+        "label": "Theme Mode"
+      },
+      "maxRecentWorkspacesText": {
+        "label": "Max Recent Workspaces"
+      },
+      "autoSaveEnabledText": {
+        "label": "Auto Save: Enabled"
+      },
+      "autoSaveIdleDelayText": {
+        "label": "Auto Save: Idle Delay"
+      },
+      "autoSaveOnFocusLossText": {
+        "label": "Auto Save: On Focus Loss"
+      },
+      "searchExcludedExtensionsText": {
+        "label": "Search: Excluded Extensions"
+      },
+      "searchExcludedDirectoriesText": {
+        "label": "Search: Excluded Directories"
+      },
+      "searchFileSizeLimitText": {
+        "label": "Search: File Size Limit"
+      },
+      "searchMaxFileResultsText": {
+        "label": "Search: Max File Results"
+      },
+      "searchHideHiddenDirectoriesText": {
+        "label": "Search: Hide Hidden Directories"
+      },
+      "searchUseGitignoreText": {
+        "label": "Search: Use .gitignore"
+      },
+      "terminalShellText": {
+        "label": "Terminal Shell"
+      },
+      "terminalStartFolderText": {
+        "label": "Terminal Start Folder"
+      },
+      "terminalFontFamilyText": {
+        "label": "Terminal Font Family"
+      },
+      "terminalFontSizeText": {
+        "label": "Terminal Font Size"
+      },
+      "terminalScrollbackText": {
+        "label": "Terminal Scrollback"
+      },
+      "dartFontFamilyText": {
+        "label": "Dart: Font Family"
+      },
+      "dartFontSizeText": {
+        "label": "Dart: Font Size"
+      },
+      "dartLineHeightText": {
+        "label": "Dart: Line Height"
+      },
+      "dartTabSizeText": {
+        "label": "Dart: Tab Size"
+      },
+      "dartWordWrapText": {
+        "label": "Dart: Word Wrap"
+      },
+      "dartLineNumbersText": {
+        "label": "Dart: Line Numbers"
+      },
+      "dartHighlightLineText": {
+        "label": "Dart: Highlight Line"
+      },
+      "dartWhitespaceText": {
+        "label": "Dart: Whitespace"
+      },
+      "yamlFontFamilyText": {
+        "label": "YAML: Font Family"
+      },
+      "yamlFontSizeText": {
+        "label": "YAML: Font Size"
+      },
+      "yamlLineHeightText": {
+        "label": "YAML: Line Height"
+      },
+      "yamlTabSizeText": {
+        "label": "YAML: Tab Size"
+      },
+      "yamlWordWrapText": {
+        "label": "YAML: Word Wrap"
+      },
+      "yamlLineNumbersText": {
+        "label": "YAML: Line Numbers"
+      },
+      "yamlTreeLinesText": {
+        "label": "YAML: Tree Lines"
+      },
+      "markdownFontFamilyText": {
+        "label": "Markdown: Font Family"
+      },
+      "markdownFontSizeText": {
+        "label": "Markdown: Font Size"
+      },
+      "markdownLineHeightText": {
+        "label": "Markdown: Line Height"
+      },
+      "markdownTabSizeText": {
+        "label": "Markdown: Tab Size"
+      },
+      "markdownWordWrapText": {
+        "label": "Markdown: Word Wrap"
+      },
+      "markdownLineNumbersText": {
+        "label": "Markdown: Line Numbers"
+      },
+      "markdownMermaidText": {
+        "label": "Markdown: Mermaid"
+      },
+      "markdownMathKaTeXText": {
+        "label": "Markdown: Math (KaTeX)"
+      },
+      "shortcutsText": {
+        "label": "Shortcuts"
+      },
+      "chordShortcutsText": {
+        "label": "Chord Shortcuts"
+      },
+      "fileTypeDefaultsText": {
+        "label": "File Type Defaults"
+      },
+      "externalToolsText": {
+        "label": "External Tools"
+      }
+    },
+    "chords": {
+      "helpText": {
+        "label": "Help"
+      },
+      "helpDetailText": {
+        "label": "Show keyboard shortcut help"
+      }
+    },
+    "options": {
+      "invalidRegexMessage": {
+        "text": "Invalid regex"
+      },
+      "matchCaseIconButton": {
+        "tooltip": "Match Case"
+      },
+      "matchWordIconButton": {
+        "tooltip": "Match Whole Word"
+      },
+      "useRegexIconButton": {
+        "tooltip": "Use Regex"
+      }
+    },
+    "results": {
+      "noMatchesText": {
+        "label": "No matching editors, files, actions, or settings"
+      },
+      "noActionsText": {
+        "label": "No matching actions"
+      },
+      "noShortcutsText": {
+        "label": "No matching shortcuts"
+      },
+      "openEditorsText": {
+        "label": "Open Editors"
+      },
+      "filesText": {
+        "label": "Files"
+      },
+      "actionsText": {
+        "label": "Actions"
+      },
+      "settingsText": {
+        "label": "Settings"
+      }
+    }
+  },
+  "commandPalette": {
+    "module": {
+      "nameText": {
+        "label": "Command Palette"
+      }
+    },
+    "palette": {
+      "commandSearchField": {
+        "hint": "Type a command..."
+      },
+      "noCommandsText": {
+        "label": "No commands found"
+      }
+    },
+    "commands": {
+      "closePaletteAction": {
+        "label": "Close Command Palette"
+      },
+      "toggleLeftPanelAction": {
+        "label": "Toggle Left Panel"
+      },
+      "toggleRightPanelAction": {
+        "label": "Toggle Right Panel"
+      }
+    }
   }
 }

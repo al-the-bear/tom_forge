@@ -667,6 +667,9 @@ void main() {
         'tom_forge_shared_ui',
         'tom_forge_core',
         'tom_editors_shared',
+        // Tom Core's components, which draw every fixed text of a widget
+        // by its id (the workspace guideline i18n.md section 4).
+        'tom_flutter_ui',
       };
       const allowedDev = {
         'flutter_test',
