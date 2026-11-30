@@ -922,7 +922,7 @@ packages:
       path: "../../tom_ai/core/tom_core_kernel"
       relative: true
     source: path
-    version: "1.6.0"
+    version: "1.7.0"
   tom_crypto:
     dependency: transitive
     description:
