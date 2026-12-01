@@ -502,7 +502,9 @@ Future<ForgeSuite> composeForgeSuite({
     .._websiteModule = has(ForgeSuiteModule.websiteEditor)
         ? WebsiteEditorModule()
         : null
-    .._questsModule = has(ForgeSuiteModule.quests) ? ForgeQuestsModule() : null
+    .._questsModule = has(ForgeSuiteModule.quests)
+        ? forgeInScope('tom_forge_quests', ForgeQuestsModule.new)
+        : null
     .._officeLokModule = lok
     .._officeZetaOfficeModule = zeta
     .._pdfiumModule = has(ForgeSuiteModule.pdfium)

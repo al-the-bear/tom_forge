@@ -52,3 +52,7 @@ tom-resources:
     # the welcome page is made there.
     - scope: tom_forge_desktop_host
       package: tom_forge_desktop_host
+    # The quest workbench (tom_forge forgeintl15), under its package's name:
+    # the quests module is made there.
+    - scope: tom_forge_quests
+      package: tom_forge_quests
