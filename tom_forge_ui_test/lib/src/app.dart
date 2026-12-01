@@ -8,7 +8,8 @@ import 'package:tom_forge_shell/tom_forge_shell.dart'
         DefaultShellApi,
         DefaultSystemState,
         ForgePreferencesService,
-        ForgeShellScaffold;
+        ForgeShellScaffold,
+        forgeInScope;
 import 'package:tom_forge_desktop_host/tom_forge_desktop_host.dart';
 
 /// Root widget for the Forge Test IDE.
@@ -72,11 +73,16 @@ class _ForgeTestAppState extends State<ForgeTestApp> {
               notificationManager:
                   widget.shell.notifications as DefaultNotificationManager,
             )
-          : WorkspaceWelcomePage(
-              onFolderSelected: (directory) {
-                setState(() => _workspaceSelected = true);
-                widget.onWorkspaceSelected(directory);
-              },
+          // In the scope of its package's name, where the application mounts
+          // its texts.
+          : forgeInScope(
+              'tom_forge_desktop_host',
+              () => WorkspaceWelcomePage(
+                onFolderSelected: (directory) {
+                  setState(() => _workspaceSelected = true);
+                  widget.onWorkspaceSelected(directory);
+                },
+              ),
             ),
     );
   }

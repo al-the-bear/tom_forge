@@ -31,18 +31,19 @@ import 'src/test_app_module.dart';
 /// The desktop components the test IDE hands its shells: the terminal, the
 /// code editors, the platform keychain and the desktop host, composed from
 /// the shell parts.
-final ForgeShellComponents _desktopComponents = forgeTerminalComponents
-    .mergedWith(
-      ForgeShellComponents(
-        editorTypes: [
-          forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
-          forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
-          forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
-        ],
-      ),
-    )
-    .mergedWith(forgePlatformSecretComponents)
-    .mergedWith(forgeDesktopHostComponents);
+final ForgeShellComponents _desktopComponents =
+    forgeInScope('tom_forge_terminal', forgeTerminalComponents)
+        .mergedWith(
+          ForgeShellComponents(
+            editorTypes: [
+              forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+              forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+              forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
+            ],
+          ),
+        )
+        .mergedWith(forgePlatformSecretComponents)
+        .mergedWith(forgeDesktopHostComponents);
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -580,6 +580,40 @@
         "textEditor": {}
       }
     },
-    "tom_forge_plain_text_editor": {}
+    "tom_forge_plain_text_editor": {},
+    "tom_forge_terminal": {
+      "actions": {
+        "clearTerminalAction": {},
+        "killTerminalAction": {
+          "tags": [
+            "destructive"
+          ]
+        }
+      }
+    },
+    "tom_terminal_view": {},
+    "tom_forge_desktop_host": {
+      "workspace": {
+        "folderPickerDialog": {}
+      },
+      "workspaceDialog": {
+        "folderField": {},
+        "browseButton": {},
+        "cancelButton": {},
+        "openButton": {}
+      },
+      "start": {
+        "openFolderTile": {},
+        "resetUiCheckbox": {}
+      },
+      "quickAccess": {
+        "folderTile": {},
+        "removeIconButton": {
+          "tags": [
+            "destructive"
+          ]
+        }
+      }
+    }
   }
 }

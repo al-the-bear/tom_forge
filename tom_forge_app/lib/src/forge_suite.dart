@@ -333,18 +333,19 @@ const forgeApplicationId = 'tom-forge';
 /// folders), composed from the shell parts. Each editor type is made in the
 /// scope of its package's name, which the application mounts the package
 /// under (`buildkit.yaml`).
-final ForgeShellComponents _desktopComponents = forgeTerminalComponents
-    .mergedWith(
-      ForgeShellComponents(
-        editorTypes: [
-          forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
-          forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
-          forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
-        ],
-      ),
-    )
-    .mergedWith(forgePlatformSecretComponents)
-    .mergedWith(forgeDesktopHostComponents);
+final ForgeShellComponents _desktopComponents =
+    forgeInScope('tom_forge_terminal', forgeTerminalComponents)
+        .mergedWith(
+          ForgeShellComponents(
+            editorTypes: [
+              forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+              forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+              forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
+            ],
+          ),
+        )
+        .mergedWith(forgePlatformSecretComponents)
+        .mergedWith(forgeDesktopHostComponents);
 
 /// The file kinds Tom Forge hands its file editors module, beside the
 /// module's own `.env`, todo-file and plain-text kinds: the Markdown and YAML
@@ -496,7 +497,7 @@ Future<ForgeSuite> composeForgeSuite({
         ? forgeInScope('commandPalette', forgeCommandPaletteModule)
         : null
     .._terminalModule = has(ForgeSuiteModule.terminal)
-        ? forgeTerminalModule()
+        ? forgeInScope('tom_forge_terminal', forgeTerminalModule)
         : null
     .._websiteModule = has(ForgeSuiteModule.websiteEditor)
         ? WebsiteEditorModule()

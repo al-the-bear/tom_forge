@@ -36,3 +36,14 @@ tom-resources:
     # name: the shell makes its text editors there.
     - scope: tom_forge_plain_text_editor
       package: tom_forge_plain_text_editor
+    # The terminal and its view (tom_forge forgeintl14), each under its
+    # package's name: the components, the terminal module and the sessions
+    # are made there.
+    - scope: tom_forge_terminal
+      package: tom_forge_terminal
+    - scope: tom_terminal_view
+      package: tom_terminal_view
+    # The desktop host (tom_forge forgeintl14), under its package's name:
+    # the welcome page is made there.
+    - scope: tom_forge_desktop_host
+      package: tom_forge_desktop_host

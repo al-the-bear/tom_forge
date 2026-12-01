@@ -1405,5 +1405,111 @@
         "label": "Edit"
       }
     }
+  },
+  "tom_forge_terminal": {
+    "module": {
+      "nameText": {
+        "label": "Terminal"
+      }
+    },
+    "views": {
+      "terminalGroupText": {
+        "label": "Terminal"
+      }
+    },
+    "actions": {
+      "clearTerminalAction": {
+        "label": "Clear Terminal"
+      },
+      "killTerminalAction": {
+        "label": "Kill Terminal"
+      }
+    },
+    "terminals": {
+      "defaultNameText": {
+        "label": "Terminal ${number}"
+      },
+      "exitCodeText": {
+        "label": "[exit ${code}]"
+      }
+    },
+    "output": {
+      "openedMessage": {
+        "text": "New terminal opened using ${shell}"
+      },
+      "exitedMessage": {
+        "text": "Terminal process exited with code ${code}"
+      },
+      "closedMessage": {
+        "text": "Terminal closed"
+      }
+    }
+  },
+  "tom_terminal_view": {
+    "session": {
+      "exitedMessage": {
+        "text": "[Process exited with code ${code}]"
+      }
+    }
+  },
+  "tom_forge_desktop_host": {
+    "workspace": {
+      "folderPickerDialog": {
+        "title": "Select Workspace Folder"
+      }
+    },
+    "workspaceDialog": {
+      "title": "Open Workspace",
+      "promptText": {
+        "label": "Select a folder to open as your workspace:"
+      },
+      "folderField": {
+        "label": "Workspace folder",
+        "hint": "/path/to/folder",
+        "error": {
+          "empty": "Please enter a folder path",
+          "missing": "Folder does not exist"
+        }
+      },
+      "browseButton": {
+        "label": "Browse..."
+      },
+      "cancelButton": {
+        "label": "Cancel"
+      },
+      "openButton": {
+        "label": "Open"
+      }
+    },
+    "start": {
+      "appNameText": {
+        "label": "Tom Forge"
+      },
+      "taglineText": {
+        "label": "Visual IDE Shell"
+      },
+      "titleText": {
+        "label": "Start"
+      },
+      "openFolderTile": {
+        "label": "Open Folder...",
+        "subtitle": "Open a folder as your workspace"
+      },
+      "resetUiCheckbox": {
+        "label": "Reset UI",
+        "subtitle": "Start with a fresh layout (discard panel positions)"
+      }
+    },
+    "quickAccess": {
+      "titleText": {
+        "label": "Quick Access"
+      },
+      "maxText": {
+        "label": "(max ${max})"
+      },
+      "removeIconButton": {
+        "tooltip": "Remove from Quick Access"
+      }
+    }
   }
 }
