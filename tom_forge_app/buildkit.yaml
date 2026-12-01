@@ -56,3 +56,10 @@ tom-resources:
     # the quests module is made there.
     - scope: tom_forge_quests
       package: tom_forge_quests
+    # The website editor (tom_forge forgeintl17), under its package's name:
+    # the module is made there; its pure-Dart core's messages below it, so
+    # every copy of the editor carries them.
+    - scope: tom_website_editor
+      package: tom_website_editor
+    - scope: tom_website_editor.tom_website_editor_core
+      package: tom_website_editor_core

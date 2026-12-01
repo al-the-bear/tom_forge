@@ -500,7 +500,7 @@ Future<ForgeSuite> composeForgeSuite({
         ? forgeInScope('tom_forge_terminal', forgeTerminalModule)
         : null
     .._websiteModule = has(ForgeSuiteModule.websiteEditor)
-        ? WebsiteEditorModule()
+        ? forgeInScope('tom_website_editor', WebsiteEditorModule.new)
         : null
     .._questsModule = has(ForgeSuiteModule.quests)
         ? forgeInScope('tom_forge_quests', ForgeQuestsModule.new)
