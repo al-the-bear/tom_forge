@@ -564,22 +564,31 @@ Future<ForgeSuite> composeForgeSuite({
   }
   // After the extensions' modules, so a module that opens its own files (a
   // Webwork document) is asked first.
-  suite.fileEditorsModule = ForgeFileEditorsModule(
-    fileKinds: ForgeFileKindRegistry([
-      if (has(ForgeSuiteModule.markdownFileKind))
-        forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
-      if (has(ForgeSuiteModule.yamlFileKind))
-        forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
-    ]),
-    builders: {
-      for (final extension in extensions)
-        ...?extension.fileEditorBuilders?.call(suite),
-    },
-    alternatives: [
-      for (final extension in extensions)
-        ...?extension.fileEditorAlternatives?.call(suite),
-    ],
-    claims: (uri) => _fileEditorsClaim(shell, uri),
+  // The kinds, builders and alternatives are made first, each in its own
+  // package's scope; the module in the scope of its package's name, where
+  // the application mounts its texts.
+  final fileKinds = ForgeFileKindRegistry([
+    if (has(ForgeSuiteModule.markdownFileKind))
+      forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
+    if (has(ForgeSuiteModule.yamlFileKind))
+      forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
+  ]);
+  final fileEditorBuilders = {
+    for (final extension in extensions)
+      ...?extension.fileEditorBuilders?.call(suite),
+  };
+  final fileEditorAlternatives = [
+    for (final extension in extensions)
+      ...?extension.fileEditorAlternatives?.call(suite),
+  ];
+  suite.fileEditorsModule = forgeInScope(
+    'tom_forge_file_editors',
+    () => ForgeFileEditorsModule(
+      fileKinds: fileKinds,
+      builders: fileEditorBuilders,
+      alternatives: fileEditorAlternatives,
+      claims: (uri) => _fileEditorsClaim(shell, uri),
+    ),
   );
   suite._register(suite.fileEditorsModule);
   for (final extension in extensions) {

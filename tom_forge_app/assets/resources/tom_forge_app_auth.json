@@ -420,7 +420,8 @@
     },
     "tom_forge_md_editor": {
       "editors": {
-        "mdEditor": {}
+        "mdEditor": {},
+        "markdownEditor": {}
       },
       "configuration": {
         "forgeEditorMdPanel": {
@@ -571,6 +572,14 @@
       "editors": {
         "yamlEditor": {}
       }
-    }
+    },
+    "tom_forge_file_editors": {
+      "editors": {
+        "todoFileEditor": {},
+        "envEditor": {},
+        "textEditor": {}
+      }
+    },
+    "tom_forge_plain_text_editor": {}
   }
 }

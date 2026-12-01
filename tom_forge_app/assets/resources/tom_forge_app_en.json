@@ -1142,6 +1142,9 @@
         "untitledText": {
           "label": "Markdown"
         }
+      },
+      "markdownEditor": {
+        "title": "Markdown Editor"
       }
     },
     "configuration": {
@@ -1428,6 +1431,31 @@
         "collapsedPreviewLinesField": {
           "label": "Preview lines"
         }
+      }
+    }
+  },
+  "tom_forge_file_editors": {
+    "module": {
+      "nameText": {
+        "label": "File editors"
+      }
+    },
+    "editors": {
+      "todoFileEditor": {
+        "title": "Todo File Editor"
+      },
+      "envEditor": {
+        "title": ".env Editor"
+      },
+      "textEditor": {
+        "title": "Plain Text Editor"
+      }
+    }
+  },
+  "tom_forge_plain_text_editor": {
+    "history": {
+      "programmaticEditText": {
+        "label": "Edit"
       }
     }
   }

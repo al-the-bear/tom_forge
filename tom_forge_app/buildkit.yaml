@@ -34,3 +34,10 @@ tom-resources:
       package: tom_forge_dart_editor
     - scope: tom_forge_yaml_editor
       package: tom_forge_yaml_editor
+    # The file editors module (tom_forge forgeintl13) and the plain-text
+    # editor (the module's and the shell's text files), each under its
+    # package's name: the module and the editors are made there.
+    - scope: tom_forge_file_editors
+      package: tom_forge_file_editors
+    - scope: tom_forge_plain_text_editor
+      package: tom_forge_plain_text_editor
