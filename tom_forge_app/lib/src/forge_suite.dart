@@ -330,14 +330,16 @@ const forgeApplicationId = 'tom-forge';
 
 /// What Tom Forge hands its shells on the desktop: the terminal, the code
 /// editors, the platform keychain and the desktop host (file dialogs, shells,
-/// folders), composed from the shell parts.
+/// folders), composed from the shell parts. Each editor type is made in the
+/// scope of its package's name, which the application mounts the package
+/// under (`buildkit.yaml`).
 final ForgeShellComponents _desktopComponents = forgeTerminalComponents
     .mergedWith(
       ForgeShellComponents(
         editorTypes: [
-          forgeMarkdownEditorType,
-          forgeDartEditorType,
-          forgeYamlEditorType,
+          forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+          forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+          forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
         ],
       ),
     )
@@ -348,10 +350,11 @@ final ForgeShellComponents _desktopComponents = forgeTerminalComponents
 /// module's own `.env`, todo-file and plain-text kinds: the Markdown and YAML
 /// adapters' ([forgeMarkdownFileKind], [forgeYamlFileKind]), asked in this
 /// order (each when the suite has it: [ForgeSuiteModule.markdownFileKind],
-/// [ForgeSuiteModule.yamlFileKind]).
+/// [ForgeSuiteModule.yamlFileKind]), each made in the scope of its
+/// package's name.
 final List<ForgeKitFileKind> forgeSuiteFileKinds = List.unmodifiable([
-  forgeMarkdownFileKind,
-  forgeYamlFileKind,
+  forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
+  forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
 ]);
 
 /// The Dart editor's summaries in an app built on this library: the two files
@@ -563,8 +566,10 @@ Future<ForgeSuite> composeForgeSuite({
   // Webwork document) is asked first.
   suite.fileEditorsModule = ForgeFileEditorsModule(
     fileKinds: ForgeFileKindRegistry([
-      if (has(ForgeSuiteModule.markdownFileKind)) forgeMarkdownFileKind,
-      if (has(ForgeSuiteModule.yamlFileKind)) forgeYamlFileKind,
+      if (has(ForgeSuiteModule.markdownFileKind))
+        forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
+      if (has(ForgeSuiteModule.yamlFileKind))
+        forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
     ]),
     builders: {
       for (final extension in extensions)

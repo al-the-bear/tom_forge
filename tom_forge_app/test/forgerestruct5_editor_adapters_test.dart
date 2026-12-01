@@ -36,9 +36,9 @@ void main() {
       navigatorKey: GlobalKey<NavigatorState>(),
       components: ForgeShellComponents(
         editorTypes: [
-          forgeMarkdownEditorType,
-          forgeDartEditorType,
-          forgeYamlEditorType,
+          forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+          forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+          forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
         ],
       ),
     );
@@ -124,7 +124,11 @@ void main() {
         fileSystem: TomMemoryFileSystem(seed: const {}),
       );
       final module = _KitModule();
-      final editor = forgeYamlEditorType.create(
+      final yamlType = forgeInScope(
+        'tom_forge_yaml_editor',
+        forgeYamlEditorType,
+      );
+      final editor = yamlType.create(
         ForgeKitEditorRequest(
           uri: Uri.parse('file:///workspace/a.yaml'),
           content: 'a: 1\n',
@@ -135,14 +139,8 @@ void main() {
       expect(editor, isA<ForgeYamlEditor>());
       expect((editor as ForgeYamlEditor).kitApi, same(api));
       expect(editor.getContent(), 'a: 1\n');
-      expect(
-        forgeYamlEditorType.opensByDefault(Uri.parse('file:///x/B.YML')),
-        isTrue,
-      );
-      expect(
-        forgeYamlEditorType.opensByDefault(Uri.parse('file:///x/b.md')),
-        isFalse,
-      );
+      expect(yamlType.opensByDefault(Uri.parse('file:///x/B.YML')), isTrue);
+      expect(yamlType.opensByDefault(Uri.parse('file:///x/b.md')), isFalse);
       editor.dispose();
     });
   });

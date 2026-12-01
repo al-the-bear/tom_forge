@@ -12,7 +12,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tom_forge_kit/tom_forge_kit.dart' show forgeInstallTexts;
+import 'package:tom_forge_kit/tom_forge_kit.dart'
+    show forgeInScope, forgeInstallTexts;
 import 'package:tom_forge_dart_editor/tom_forge_dart_editor.dart';
 import 'package:tom_forge_desktop_host/tom_forge_desktop_host.dart';
 import 'package:tom_forge_md_editor/tom_forge_md_editor.dart';
@@ -27,9 +28,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
         .mergedWith(
           ForgeShellComponents(
             editorTypes: [
-              forgeMarkdownEditorType,
-              forgeDartEditorType,
-              forgeYamlEditorType,
+              forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+              forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+              forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
             ],
           ),
         )

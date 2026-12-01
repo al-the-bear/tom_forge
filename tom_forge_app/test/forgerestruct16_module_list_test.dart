@@ -44,6 +44,13 @@ const _heavyChoiceIds = [
   ForgeZetaOfficeModule.choiceId,
 ];
 
+/// The ids of the adapters' file kinds, as the suite makes them.
+final _yamlKindId = forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind).id;
+final _markdownKindId = forgeInScope(
+  'tom_forge_md_editor',
+  forgeMarkdownFileKind,
+).id;
+
 void main() {
   test('ML-1: by default the suite has every module, in the order Tom Forge '
       'registers them', () async {
@@ -143,13 +150,13 @@ void main() {
 
     // The file editors: the YAML kind, not the Markdown one.
     expect(suite.fileEditorsModule.fileKinds.kinds.map((k) => k.id), [
-      forgeYamlFileKind.id,
+      _yamlKindId,
     ]);
     final yaml = await _openWith(shell, '/config.yaml');
-    expect(yaml.first, forgeYamlFileKind.id);
-    expect(yaml, isNot(contains(forgeMarkdownFileKind.id)));
+    expect(yaml.first, _yamlKindId);
+    expect(yaml, isNot(contains(_markdownKindId)));
     final md = await _openWith(shell, '/README.md');
-    expect(md, isNot(contains(forgeMarkdownFileKind.id)));
+    expect(md, isNot(contains(_markdownKindId)));
     for (final path in ['/docs/report.pdf', '/docs/report.docx']) {
       final ids = await _openWith(shell, path);
       for (final heavy in _heavyChoiceIds) {

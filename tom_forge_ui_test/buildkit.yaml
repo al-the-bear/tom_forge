@@ -24,3 +24,11 @@ tom-resources:
       package: tom_forge_quick_open
     - scope: commandPalette
       package: tom_forge_command_palette
+    # The code editor adapters (tom_forge forgeintl12), each under its
+    # package's name: the editor types and file kinds are made there.
+    - scope: tom_forge_md_editor
+      package: tom_forge_md_editor
+    - scope: tom_forge_dart_editor
+      package: tom_forge_dart_editor
+    - scope: tom_forge_yaml_editor
+      package: tom_forge_yaml_editor
