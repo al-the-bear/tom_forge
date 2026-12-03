@@ -1129,10 +1129,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "17df4d77a8ecd881af8e1806826b225a73271b27670362d02d71054b8debcbcf"
+      sha256: "545d6b8fab51039e4eecfafbd946c99e25240a1c5d796f1bf80bce75262bb2f5"
       url: "https://pub.dev"
     source: hosted
-    version: "2.53.2"
+    version: "2.55.0"
   tom_configuration_ui:
     dependency: transitive
     description:
@@ -1146,7 +1146,7 @@ packages:
       path: "../../tom_ai/core/tom_core_kernel"
       relative: true
     source: path
-    version: "1.10.0"
+    version: "1.11.0"
   tom_crypto:
     dependency: transitive
     description:
@@ -1183,7 +1183,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_doc_scanner"
       relative: true
     source: path
-    version: "0.3.1"
+    version: "0.3.2"
   tom_doc_specs:
     dependency: transitive
     description:
@@ -1549,7 +1549,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.13.5"
+    version: "1.13.7"
   tom_terminal_view:
     dependency: transitive
     description:

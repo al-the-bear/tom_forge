@@ -922,7 +922,7 @@ packages:
       path: "../../tom_ai/core/tom_core_kernel"
       relative: true
     source: path
-    version: "1.10.0"
+    version: "1.11.0"
   tom_crypto:
     dependency: transitive
     description:
@@ -951,7 +951,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_doc_scanner"
       relative: true
     source: path
-    version: "0.3.1"
+    version: "0.3.2"
   tom_doc_specs:
     dependency: transitive
     description:
@@ -1184,7 +1184,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.13.5"
+    version: "1.13.7"
   tom_terminal_view:
     dependency: transitive
     description:
