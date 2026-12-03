@@ -9,6 +9,8 @@
 # `buildkit :tom-resources --check` fails when a committed file differs
 # from a fresh assembly. A package gets its mount here when its texts move
 # into its resource file.
+project_id: FRGAPP
+natures: [tom-forge, tom-flutter]
 tom-resources:
   languages: [en]
   mounts:
