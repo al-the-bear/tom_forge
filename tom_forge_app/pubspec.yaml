@@ -132,6 +132,9 @@ flutter:
   # tom_dart_editor_test and copied here (asset directory entries are not
   # recursive, so the scope's folder is listed).
   assets:
+    # The assembled text resources and authorization file
+    # (buildkit :tom-resources, from the mounts in buildkit.yaml).
+    - assets/resources/
     - assets/summaries/
     - assets/summaries/dart-editor/
   #   - family: Schyler

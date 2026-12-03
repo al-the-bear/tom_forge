@@ -31,20 +31,25 @@ import 'src/test_app_module.dart';
 /// The desktop components the test IDE hands its shells: the terminal, the
 /// code editors, the platform keychain and the desktop host, composed from
 /// the shell parts.
-final ForgeShellComponents _desktopComponents = forgeTerminalComponents
-    .mergedWith(
-      ForgeShellComponents(
-        editorTypes: [
-          forgeMarkdownEditorType,
-          forgeDartEditorType,
-          forgeYamlEditorType,
-        ],
-      ),
-    )
-    .mergedWith(forgePlatformSecretComponents)
-    .mergedWith(forgeDesktopHostComponents);
+final ForgeShellComponents _desktopComponents =
+    forgeInScope('tom_forge_terminal', forgeTerminalComponents)
+        .mergedWith(
+          ForgeShellComponents(
+            editorTypes: [
+              forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+              forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+              forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
+            ],
+          ),
+        )
+        .mergedWith(forgePlatformSecretComponents)
+        .mergedWith(forgeDesktopHostComponents);
 
-void main(List<String> args) {
+Future<void> main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // The texts every component reads when it is constructed (buildkit
+  // :tom-resources, from the mounts in buildkit.yaml).
+  await forgeInstallTextResources('assets/resources/tom_forge_ui_test_en.json');
   // CLI bypass: pass workspace path as first argument to skip welcome dialog.
   final initialWorkspacePath =
       args.isNotEmpty && Directory(args.first).existsSync() ? args.first : null;
@@ -109,7 +114,8 @@ class _ForgeTestLauncherState extends State<ForgeTestLauncher> {
     // Register modules
     final registry = shell.modules as DefaultModuleRegistry;
 
-    final shellModule = TomForgeShellModule();
+    // Constructed in the scope its texts are mounted under (buildkit.yaml).
+    final shellModule = forgeInScope('shell', TomForgeShellModule.new);
     shellModule.activate(shell);
     registry.register(shellModule);
 
@@ -120,8 +126,10 @@ class _ForgeTestLauncherState extends State<ForgeTestLauncher> {
     // Quick open, the command palette and the terminals' placement,
     // packages of their own.
     shell
-      ..registerModule(forgeQuickOpenModule())
-      ..registerModule(forgeCommandPaletteModule())
+      ..registerModule(forgeInScope('quickOpen', forgeQuickOpenModule))
+      ..registerModule(
+        forgeInScope('commandPalette', forgeCommandPaletteModule),
+      )
       ..registerModule(forgeTerminalModule());
 
     // Build application layout from module views

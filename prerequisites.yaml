@@ -1,0 +1,16 @@
+# What Tom Forge (the application) needs beyond Dart: Flutter. No secrets.
+# Format: _agent_guidelines/prerequisites_yaml.md (root guidelines); schema: the Tom AI extension's
+# prerequisites.schema.json.
+formatVersion: 1
+sections:
+  - id: repository
+    title: Tom Forge
+    description: >-
+      tom_forge_app and its UI test harness tom_forge_ui_test are Flutter packages.
+    secrets: []
+    tools:
+      - id: flutter
+        title: Flutter
+        command: flutter
+        description: Builds, runs and tests the app and its UI test harness.
+        obtain: Install Flutter (https://docs.flutter.dev/get-started/install) and put its bin folder on the PATH.

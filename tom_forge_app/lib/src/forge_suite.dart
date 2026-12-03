@@ -50,6 +50,16 @@ import 'package:tom_highlight_js/tom_highlight_js.dart'
 import 'app.dart';
 import 'forge_app_module.dart';
 
+/// The asset of Tom Forge's assembled English texts (`buildkit
+/// :tom-resources`, from the mounts in `buildkit.yaml`), installed before
+/// the first widget.
+const String forgeAppTextResources = 'assets/resources/tom_forge_app_en.json';
+
+/// The scope the panel shell's module is constructed in, which
+/// `buildkit.yaml` mounts the shell's texts and authorization declarations
+/// under.
+const String forgeShellScope = 'shell';
+
 /// What a host adds to Tom Forge: modules activated and registered after
 /// Forge's own, and applications added after the tom_forge application.
 ///
@@ -320,28 +330,32 @@ const forgeApplicationId = 'tom-forge';
 
 /// What Tom Forge hands its shells on the desktop: the terminal, the code
 /// editors, the platform keychain and the desktop host (file dialogs, shells,
-/// folders), composed from the shell parts.
-final ForgeShellComponents _desktopComponents = forgeTerminalComponents
-    .mergedWith(
-      ForgeShellComponents(
-        editorTypes: [
-          forgeMarkdownEditorType,
-          forgeDartEditorType,
-          forgeYamlEditorType,
-        ],
-      ),
-    )
-    .mergedWith(forgePlatformSecretComponents)
-    .mergedWith(forgeDesktopHostComponents);
+/// folders), composed from the shell parts. Each editor type is made in the
+/// scope of its package's name, which the application mounts the package
+/// under (`buildkit.yaml`).
+final ForgeShellComponents _desktopComponents =
+    forgeInScope('tom_forge_terminal', forgeTerminalComponents)
+        .mergedWith(
+          ForgeShellComponents(
+            editorTypes: [
+              forgeInScope('tom_forge_md_editor', forgeMarkdownEditorType),
+              forgeInScope('tom_forge_dart_editor', forgeDartEditorType),
+              forgeInScope('tom_forge_yaml_editor', forgeYamlEditorType),
+            ],
+          ),
+        )
+        .mergedWith(forgePlatformSecretComponents)
+        .mergedWith(forgeDesktopHostComponents);
 
 /// The file kinds Tom Forge hands its file editors module, beside the
 /// module's own `.env`, todo-file and plain-text kinds: the Markdown and YAML
 /// adapters' ([forgeMarkdownFileKind], [forgeYamlFileKind]), asked in this
 /// order (each when the suite has it: [ForgeSuiteModule.markdownFileKind],
-/// [ForgeSuiteModule.yamlFileKind]).
+/// [ForgeSuiteModule.yamlFileKind]), each made in the scope of its
+/// package's name.
 final List<ForgeKitFileKind> forgeSuiteFileKinds = List.unmodifiable([
-  forgeMarkdownFileKind,
-  forgeYamlFileKind,
+  forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
+  forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
 ]);
 
 /// The Dart editor's summaries in an app built on this library: the two files
@@ -447,7 +461,8 @@ Future<ForgeSuite> composeForgeSuite({
     navigatorKey: navigatorKey,
     workspaceRoot: workspaceRoot,
     modules: selected,
-    shellModule: TomForgeShellModule(),
+    // Constructed in the scope its texts are mounted under (buildkit.yaml).
+    shellModule: forgeInScope(forgeShellScope, TomForgeShellModule.new),
     appModule: appModule,
   );
   suite
@@ -459,32 +474,37 @@ Future<ForgeSuite> composeForgeSuite({
         ? forgeProblemsViewModule()
         : null
     .._searchViewModule = has(ForgeSuiteModule.searchView)
-        ? forgeSearchViewModule(
-            workspaceRoot: appModule.workspaceRootUri.toFilePath(),
+        ? forgeInScope(
+            'search',
+            () => forgeSearchViewModule(
+              workspaceRoot: appModule.workspaceRootUri.toFilePath(),
+            ),
           )
         : null
     .._outlineViewModule = has(ForgeSuiteModule.outlineView)
-        ? forgeOutlineViewModule()
+        ? forgeInScope('outline', forgeOutlineViewModule)
         : null
     .._outputViewModule = has(ForgeSuiteModule.outputView)
         ? forgeOutputViewModule()
         : null
     .._revisionViewModule = has(ForgeSuiteModule.revisionView)
-        ? forgeRevisionViewModule()
+        ? forgeInScope('revisions', forgeRevisionViewModule)
         : null
     .._quickOpenModule = has(ForgeSuiteModule.quickOpen)
-        ? forgeQuickOpenModule()
+        ? forgeInScope('quickOpen', forgeQuickOpenModule)
         : null
     .._commandPaletteModule = has(ForgeSuiteModule.commandPalette)
-        ? forgeCommandPaletteModule()
+        ? forgeInScope('commandPalette', forgeCommandPaletteModule)
         : null
     .._terminalModule = has(ForgeSuiteModule.terminal)
-        ? forgeTerminalModule()
+        ? forgeInScope('tom_forge_terminal', forgeTerminalModule)
         : null
     .._websiteModule = has(ForgeSuiteModule.websiteEditor)
-        ? WebsiteEditorModule()
+        ? forgeInScope('tom_website_editor', WebsiteEditorModule.new)
         : null
-    .._questsModule = has(ForgeSuiteModule.quests) ? ForgeQuestsModule() : null
+    .._questsModule = has(ForgeSuiteModule.quests)
+        ? forgeInScope('tom_forge_quests', ForgeQuestsModule.new)
+        : null
     .._officeLokModule = lok
     .._officeZetaOfficeModule = zeta
     .._pdfiumModule = has(ForgeSuiteModule.pdfium)
@@ -547,20 +567,31 @@ Future<ForgeSuite> composeForgeSuite({
   }
   // After the extensions' modules, so a module that opens its own files (a
   // Webwork document) is asked first.
-  suite.fileEditorsModule = ForgeFileEditorsModule(
-    fileKinds: ForgeFileKindRegistry([
-      if (has(ForgeSuiteModule.markdownFileKind)) forgeMarkdownFileKind,
-      if (has(ForgeSuiteModule.yamlFileKind)) forgeYamlFileKind,
-    ]),
-    builders: {
-      for (final extension in extensions)
-        ...?extension.fileEditorBuilders?.call(suite),
-    },
-    alternatives: [
-      for (final extension in extensions)
-        ...?extension.fileEditorAlternatives?.call(suite),
-    ],
-    claims: (uri) => _fileEditorsClaim(shell, uri),
+  // The kinds, builders and alternatives are made first, each in its own
+  // package's scope; the module in the scope of its package's name, where
+  // the application mounts its texts.
+  final fileKinds = ForgeFileKindRegistry([
+    if (has(ForgeSuiteModule.markdownFileKind))
+      forgeInScope('tom_forge_md_editor', forgeMarkdownFileKind),
+    if (has(ForgeSuiteModule.yamlFileKind))
+      forgeInScope('tom_forge_yaml_editor', forgeYamlFileKind),
+  ]);
+  final fileEditorBuilders = {
+    for (final extension in extensions)
+      ...?extension.fileEditorBuilders?.call(suite),
+  };
+  final fileEditorAlternatives = [
+    for (final extension in extensions)
+      ...?extension.fileEditorAlternatives?.call(suite),
+  ];
+  suite.fileEditorsModule = forgeInScope(
+    'tom_forge_file_editors',
+    () => ForgeFileEditorsModule(
+      fileKinds: fileKinds,
+      builders: fileEditorBuilders,
+      alternatives: fileEditorAlternatives,
+      claims: (uri) => _fileEditorsClaim(shell, uri),
+    ),
   );
   suite._register(suite.fileEditorsModule);
   for (final extension in extensions) {

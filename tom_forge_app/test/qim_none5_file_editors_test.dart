@@ -213,7 +213,10 @@ void main() {
           extensions: [
             ForgeSuiteExtension(
               fileEditorBuilders: (_) => {
-                forgeMarkdownFileKind.id: (session, _, shellModule) {
+                forgeInScope(
+                  'tom_forge_md_editor',
+                  forgeMarkdownFileKind,
+                ).id: (session, _, shellModule) {
                   built = ForgeFileSessionProbe(session.path);
                   return ForgePlainTextEditor(
                     session: session,
