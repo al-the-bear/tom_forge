@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
+# Tom Build Configuration for tom_forge_ui_test.
+#
+# `tom-resources` assembles the application's text resources
+# (assets/resources/tom_forge_ui_test_en.json) and its authorization file
+# (assets/resources/tom_forge_ui_test_auth.json) from the packages mounted below, each
+# under the scope the application constructs that package's modules in
+# (`forgeInScope`). `buildkit :build` runs the step first; `buildkit
+# :tom-resources --check` fails when a committed file differs from a fresh
+# assembly. A package gets its mount here when its texts move into its
+# resource file.
+project_id: FRGUITST
+tom-resources:
+  languages: [en]
+  mounts:
+    # The panel shell: its chrome, menus, dialogs and action titles.
+    - scope: shell
+      package: tom_forge_shell
+    # The panel-shell views (tom_forge forgeintl11).
+    - scope: search
+      package: tom_forge_search_view
+    - scope: outline
+      package: tom_forge_outline_view
+    - scope: quickOpen
+      package: tom_forge_quick_open
+    - scope: commandPalette
+      package: tom_forge_command_palette
+    # The code editor adapters (tom_forge forgeintl12), each under its
+    # package's name: the editor types and file kinds are made there.
+    - scope: tom_forge_md_editor
+      package: tom_forge_md_editor
+    - scope: tom_forge_dart_editor
+      package: tom_forge_dart_editor
+    - scope: tom_forge_yaml_editor
+      package: tom_forge_yaml_editor
+    # The plain-text editor (tom_forge forgeintl13), under its package's
+    # name: the shell makes its text editors there.
+    - scope: tom_forge_plain_text_editor
+      package: tom_forge_plain_text_editor
+    # The terminal and its view (tom_forge forgeintl14), each under its
+    # package's name: the components, the terminal module and the sessions
+    # are made there.
+    - scope: tom_forge_terminal
+      package: tom_forge_terminal
+    - scope: tom_terminal_view
+      package: tom_terminal_view
+    # The desktop host (tom_forge forgeintl14), under its package's name:
+    # the welcome page is made there.
+    - scope: tom_forge_desktop_host
+      package: tom_forge_desktop_host

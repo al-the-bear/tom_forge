@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:tom_forge_kit/tom_forge_kit.dart'
+    show forgeInstallTextResources;
 import 'package:tom_forge_office_lok/tom_forge_office_lok.dart'
     show kForgeOfficeDebug;
 import 'package:tom_forge_office_zetaoffice/tom_forge_office_zetaoffice.dart'
@@ -19,7 +21,10 @@ import 'forge_suite.dart';
 
 /// Tom Forge: the welcome page, or the folder and files the command line
 /// names ([ForgeLaunch]).
-void main(List<String> arguments) {
+Future<void> main(List<String> arguments) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // The texts every component reads when it is constructed.
+  await forgeInstallTextResources(forgeAppTextResources);
   if (Platform.isLinux) {
     // Linux WebView defaults to software rendering in the local plugin fork.
     debugPrint(

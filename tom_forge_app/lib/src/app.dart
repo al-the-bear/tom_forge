@@ -8,7 +8,8 @@ import 'package:tom_forge_shell/tom_forge_shell.dart'
         DefaultShellApi,
         DefaultSystemState,
         ForgePreferencesService,
-        ForgeShellScaffold;
+        ForgeShellScaffold,
+        forgeInScope;
 import 'package:tom_forge_desktop_host/tom_forge_desktop_host.dart';
 
 /// Root widget for the Tom Forge IDE.
@@ -65,7 +66,12 @@ class ForgeApp extends StatelessWidget {
                   shell.notifications as DefaultNotificationManager,
               onOpenFolder: (path) => onWorkspaceSelected(Directory(path)),
             )
-          : WorkspaceWelcomePage(onFolderSelected: onWorkspaceSelected),
+          // In the scope of its package's name, where the application mounts
+          // its texts.
+          : forgeInScope(
+              'tom_forge_desktop_host',
+              () => WorkspaceWelcomePage(onFolderSelected: onWorkspaceSelected),
+            ),
     );
   }
 }

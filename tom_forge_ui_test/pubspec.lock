@@ -504,6 +504,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  intl:
+    dependency: transitive
+    description:
+      name: intl
+      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.20.3"
   jni:
     dependency: transitive
     description:
@@ -897,10 +905,10 @@ packages:
     dependency: transitive
     description:
       name: tom_basics
-      sha256: a50f7dd1f2d5fea06fb909173ee8a8af7f7fa1638c6cc69ebfc86d006396327f
+      sha256: "4b88293273173c3f245f69e83ff335f1256da85248c07daa8ff1f46c526fd499"
       url: "https://pub.dev"
     source: hosted
-    version: "3.4.0"
+    version: "3.5.0"
   tom_configuration_ui:
     dependency: transitive
     description:
@@ -914,15 +922,15 @@ packages:
       path: "../../tom_ai/core/tom_core_kernel"
       relative: true
     source: path
-    version: "1.2.2"
+    version: "1.12.0"
   tom_crypto:
     dependency: transitive
     description:
       name: tom_crypto
-      sha256: "46e35500acab7a4eed7e19a9fdf31da88ba8ed544315607f0d35c796969a5d75"
+      sha256: c9f2a6682bc28cfd38d5aea95e7e6d8ee8fc5a666777263e417d39b3f08c2cef
       url: "https://pub.dev"
     source: hosted
-    version: "1.5.0"
+    version: "1.6.1"
   tom_dart_analysis:
     dependency: transitive
     description:
@@ -943,7 +951,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_doc_scanner"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "0.3.2"
   tom_doc_specs:
     dependency: transitive
     description:
@@ -993,7 +1001,7 @@ packages:
       path: "../../tom_ai/core/tom_flutter_ui"
       relative: true
     source: path
-    version: "1.1.1"
+    version: "1.9.0"
   tom_forge_command_palette:
     dependency: "direct main"
     description:
@@ -1176,7 +1184,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.13.0"
+    version: "1.13.9"
   tom_terminal_view:
     dependency: transitive
     description:

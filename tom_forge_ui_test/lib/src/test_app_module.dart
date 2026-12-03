@@ -168,6 +168,8 @@ class TestAppModule extends ForgeModule {
       ForgeOutlineView(
         outlineManager: _shell.outline as DefaultOutlineManager,
         systemState: _shell.systemState,
+        // Read under the scope buildkit.yaml mounts the package's texts at.
+        textScope: forgeInScope('outline', ForgeTextScope.new),
       ),
       ForgeProblemsView(
         diagnosticManager: _shell.diagnostics,
@@ -178,6 +180,7 @@ class TestAppModule extends ForgeModule {
         searchManager: _shell.search,
         openFile: forgeOpenFileAtOf(_shell),
         searchState: _shell.systemState as DefaultSystemState,
+        textScope: forgeInScope('search', ForgeTextScope.new),
       ),
     ]);
   }

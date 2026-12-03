@@ -28,7 +28,7 @@ Forge's setup:
   Dart files to the shell's Dart editor and an extension the user gave a
   default editor to that editor. An extension replaces Forge's editor of a
   kind through `ForgeSuiteExtension.fileEditorBuilders`, keyed by the kind's
-  id (Webforge's rich Markdown editor under `forgeMarkdownFileKind.id`), and offers another beside it for some files through
+  id (Webforge's rich Markdown editor under the Markdown kind's id, `markdown`), and offers another beside it for some files through
   `ForgeSuiteExtension.fileEditorAlternatives` — Open With lists both
   (Webforge's TomSpecs editor for spec documents).
 - **The office editors**, one kit module per route.
