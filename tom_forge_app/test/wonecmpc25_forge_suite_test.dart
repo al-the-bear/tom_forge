@@ -338,7 +338,8 @@ void main() {
     // route (the missing-LibreOffice panel, a ZetaOffice default).
     final route = suite.officeLokModule.alternative!;
     expect(route.choiceId, ForgeZetaOfficeModule.choiceId);
-    expect(route.label, ForgeZetaOfficeModule.openLabel);
+    expect(route.label(), suite.officeZetaOfficeModule.openLabel);
+    expect(route.grade!(), suite.officeZetaOfficeModule.openGrade);
     expect(route.available, same(suite.officeZetaOfficeModule.available));
     expect(route.editors!(), isEmpty);
     expect(

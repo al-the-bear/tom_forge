@@ -430,28 +430,37 @@ Future<ForgeSuite> composeForgeSuite({
   final zeta = !has(ForgeSuiteModule.officeZetaOffice)
       ? null
       : officeZetaOfficeModule ??
-            ForgeZetaOfficeModule(
-              openExternal: openExternal,
-              windowFocus: windowFocus,
+            forgeInScope(
+              'tom_forge_office_zetaoffice',
+              () => ForgeZetaOfficeModule(
+                openExternal: openExternal,
+                windowFocus: windowFocus,
+              ),
             );
   final lok = !has(ForgeSuiteModule.officeLok)
       ? null
       : officeLokModule ??
-            ForgeOfficeLokModule(
-              preferences: ForgePreferencesService.instance,
-              openExternal: openExternal,
-              filePickers: () => ForgeShellComponents.of(shell).pickers,
-              windowFocus: windowFocus,
-              alternative: zeta == null
-                  ? null
-                  : ForgeOfficeAlternativeRoute(
-                      choiceId: ForgeZetaOfficeModule.choiceId,
-                      label: ForgeZetaOfficeModule.openLabel,
-                      open: zeta.open,
-                      editors: () => zeta.editors,
-                      available: zeta.available,
-                      check: zeta.checkAvailable,
-                    ),
+            forgeInScope(
+              'tom_forge_office_lok',
+              () => ForgeOfficeLokModule(
+                preferences: ForgePreferencesService.instance,
+                openExternal: openExternal,
+                filePickers: () => ForgeShellComponents.of(shell).pickers,
+                windowFocus: windowFocus,
+                // The panel's ZetaOffice button: its label and grade are
+                // ZetaOffice's, read under that module's scope.
+                alternative: zeta == null
+                    ? null
+                    : ForgeOfficeAlternativeRoute(
+                        choiceId: ForgeZetaOfficeModule.choiceId,
+                        label: () => zeta.openLabel,
+                        grade: () => zeta.openGrade,
+                        open: zeta.open,
+                        editors: () => zeta.editors,
+                        available: zeta.available,
+                        check: zeta.checkAvailable,
+                      ),
+              ),
             );
   final appModule = ForgeAppModule(
     workspaceRootUri: Directory(workspaceRoot).uri,
@@ -508,15 +517,21 @@ Future<ForgeSuite> composeForgeSuite({
     .._officeLokModule = lok
     .._officeZetaOfficeModule = zeta
     .._pdfiumModule = has(ForgeSuiteModule.pdfium)
-        ? ForgePdfiumModule(
-            openExternal: openExternal,
-            windowFocusRegained: focusRegained,
+        ? forgeInScope(
+            'tom_forge_pdf_pdfium',
+            () => ForgePdfiumModule(
+              openExternal: openExternal,
+              windowFocusRegained: focusRegained,
+            ),
           )
         : null
     .._pdfJsModule = has(ForgeSuiteModule.pdfJs)
-        ? ForgePdfJsModule(
-            openExternal: openExternal,
-            windowFocusRegained: focusRegained,
+        ? forgeInScope(
+            'tom_forge_pdf_pdfjs',
+            () => ForgePdfJsModule(
+              openExternal: openExternal,
+              windowFocusRegained: focusRegained,
+            ),
           )
         : null;
   suite

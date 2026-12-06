@@ -58,6 +58,17 @@ tom-resources:
     # the quests module is made there.
     - scope: tom_forge_quests
       package: tom_forge_quests
+    # The PDF and office adapters (tom_forge forgeintl18), each under its
+    # package's name: the modules, their editors, the LibreOffice host and
+    # installer are made there.
+    - scope: tom_forge_pdf_pdfium
+      package: tom_forge_pdf_pdfium
+    - scope: tom_forge_pdf_pdfjs
+      package: tom_forge_pdf_pdfjs
+    - scope: tom_forge_office_lok
+      package: tom_forge_office_lok
+    - scope: tom_forge_office_zetaoffice
+      package: tom_forge_office_zetaoffice
     # The website editor (tom_forge forgeintl17), under its package's name:
     # the module is made there; its pure-Dart core's messages below it, so
     # every copy of the editor carries them.

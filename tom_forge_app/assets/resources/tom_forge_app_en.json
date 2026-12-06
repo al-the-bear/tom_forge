@@ -1716,6 +1716,173 @@
       }
     }
   },
+  "tom_forge_pdf_pdfium": {
+    "module": {
+      "nameText": {
+        "label": "PDF editor (PDFium)"
+      }
+    },
+    "editors": {
+      "pdfPdfiumEditor": {
+        "title": "PDF editor (PDFium)",
+        "description": "Native rendering, annotations and forms"
+      }
+    }
+  },
+  "tom_forge_pdf_pdfjs": {
+    "module": {
+      "nameText": {
+        "label": "PDF view (pdf.js)"
+      }
+    },
+    "editors": {
+      "pdfPdfjsEditor": {
+        "title": "pdf.js (web, comparison)",
+        "description": "Mozilla's pdf.js in a webview"
+      }
+    },
+    "actions": {
+      "componentsViewAction": {
+        "label": "pdf.js view: components"
+      },
+      "integratedViewAction": {
+        "label": "pdf.js view: integrated"
+      },
+      "fullViewAction": {
+        "label": "pdf.js view: full"
+      }
+    },
+    "modes": {
+      "componentsModeText": {
+        "label": "pdf.js components"
+      },
+      "integratedModeText": {
+        "label": "pdf.js integrated"
+      },
+      "fullModeText": {
+        "label": "pdf.js full"
+      },
+      "saveFirstMessage": {
+        "text": "Save the PDF before switching the pdf.js view."
+      }
+    },
+    "split": {
+      "noSplitText": {
+        "label": "This view cannot be split."
+      },
+      "showMainButton": {
+        "label": "Show the main view"
+      }
+    }
+  },
+  "tom_forge_office_lok": {
+    "module": {
+      "nameText": {
+        "label": "Office editor (LibreOfficeKit)"
+      }
+    },
+    "editors": {
+      "officeLokEditor": {
+        "title": "LibreOffice ${application} (native)",
+        "description": "The installed LibreOffice through LibreOfficeKit"
+      }
+    },
+    "detection": {
+      "failedMessage": {
+        "text": "detection failed: ${error}"
+      },
+      "chooseLibreOfficeDialog": {
+        "title": "Choose LibreOffice"
+      }
+    },
+    "missingLibreOffice": {
+      "chooseLibreOfficeButton": {
+        "label": "Choose LibreOffice…"
+      },
+      "openAlternativeButton": {
+        "label": "Open with another editor"
+      }
+    },
+    "images": {
+      "insertImageDialog": {
+        "title": "Insert image"
+      }
+    },
+    "install": {
+      "byHandMessage": {
+        "text": "This route is installed by hand from the download page."
+      },
+      "stoppedMessage": {
+        "text": "Stopped."
+      },
+      "commandFailedMessage": {
+        "text": "${command} exited with ${code}"
+      },
+      "logUnreadableMessage": {
+        "text": "The log ${path} could not be read: ${error}"
+      },
+      "noDownloadMessage": {
+        "text": "The route names no download."
+      },
+      "downloadingMessage": {
+        "text": "Downloading ${url}"
+      },
+      "progressMessage": {
+        "text": "${percent} % of ${megabytes} MB"
+      },
+      "checkingHashMessage": {
+        "text": "Checking its SHA-256 against ${url}"
+      },
+      "hashUnreadableMessage": {
+        "text": "The published SHA-256 could not be read."
+      },
+      "hashMismatchMessage": {
+        "text": "The SHA-256 does not match (published ${published}, downloaded ${actual}); nothing was installed"
+      },
+      "hashMatchesMessage": {
+        "text": "SHA-256 matches: ${actual}"
+      },
+      "unpackFailedMessage": {
+        "text": "Unpacking the archive failed"
+      },
+      "noPackagesMessage": {
+        "text": "The archive holds no ${glob}"
+      },
+      "packageCountMessage": {
+        "one": "1 package",
+        "other": "${count} packages"
+      },
+      "packagesMessage": {
+        "text": "@{..packageCountMessage.${count|plural}} to install"
+      }
+    }
+  },
+  "tom_forge_office_zetaoffice": {
+    "module": {
+      "nameText": {
+        "label": "Office editor (ZetaOffice)"
+      }
+    },
+    "editors": {
+      "officeZetaofficeEditor": {
+        "title": "ZetaOffice (web, comparison)",
+        "description": "LibreOffice compiled to WebAssembly, in a webview"
+      }
+    },
+    "routes": {
+      "openWithZetaOfficeButton": {
+        "label": "Open with ZetaOffice"
+      }
+    },
+    "split": {
+      "noSplitText": {
+        "label": "This view cannot be split."
+      },
+      "showDocumentButton": {
+        "label": "Show the document"
+      }
+    }
+  },
   "tom_website_editor": {
     "module": {
       "nameText": {
