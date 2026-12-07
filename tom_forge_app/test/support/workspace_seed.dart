@@ -1,4 +1,4 @@
-/// Sample workspace files for the Tom Forge IDE.
+/// Sample workspace files the promotion tests seed the shell with.
 ///
 /// Keys are absolute paths; values are file contents.
 const Map<String, String> workspaceSeed = {

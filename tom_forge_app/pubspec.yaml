@@ -125,6 +125,9 @@ dev_dependencies:
   # The licence audit of the packages this app resolves (licence_audit.dart).
   tom_test_support:
     path: ../../tom_ai/basics/tom_test_support
+  # The application's text and authorization coverage tests.
+  tom_resource_testing:
+    path: ../../tom_ai/core/tom_resource_testing
 
 flutter:
   uses-material-design: true

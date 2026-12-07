@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart'
-    show forgeInstallTextResources;
+    show forgeInstallAuthorization, forgeInstallTextResources;
 import 'package:tom_forge_office_lok/tom_forge_office_lok.dart'
     show kForgeOfficeDebug;
 import 'package:tom_forge_office_zetaoffice/tom_forge_office_zetaoffice.dart'
@@ -25,6 +25,9 @@ Future<void> main(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
   // The texts every component reads when it is constructed.
   await forgeInstallTextResources(forgeAppTextResources);
+  // The grades every component presents: the packages' defaults (Tom Forge
+  // ships no policy, a single-user desktop tool).
+  await forgeInstallAuthorization(forgeAppAuthorization);
   if (Platform.isLinux) {
     // Linux WebView defaults to software rendering in the local plugin fork.
     debugPrint(

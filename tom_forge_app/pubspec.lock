@@ -1543,6 +1543,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
+  tom_resource_testing:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/core/tom_resource_testing"
+      relative: true
+    source: path
+    version: "0.5.0"
   tom_som_dart_runtime:
     dependency: transitive
     description:

@@ -28,8 +28,18 @@ import 'package:tom_forge_yaml_editor/tom_forge_yaml_editor.dart';
 /// actions that show them (`view.toggleExplorer`, `view.toggleProblems`,
 /// `edit.findInFiles`) are this module's, since they toggle the shell's
 /// panels.
+///
+/// Its texts are the package's (`lib/resources/tom_forge_app_en.json`),
+/// read under the scope it is constructed in: `composeForgeSuite` constructs
+/// it in [forgeAppScope], where the application mounts them.
 class ForgeAppModule extends ForgeModule {
   ForgeAppModule({required this.workspaceRootUri});
+
+  /// The module's texts, under the scope it was constructed in.
+  final ForgeTextScope _texts = ForgeTextScope();
+
+  String _text(String id, [Map<String, Object?> params = const {}]) =>
+      _texts.text(id, params: params);
 
   /// The workspace folder Tom Forge edits; `composeForgeSuite` shows it in
   /// the file explorer and the Search view.
@@ -39,11 +49,29 @@ class ForgeAppModule extends ForgeModule {
   final List<ForgeShortcutBinding> _shortcuts = [];
   final List<StatusBarItem> _statusBarItems = [];
 
-  final _cursorText = ValueNotifier<String>('Ln 1, Col 1');
-  final _encodingText = ValueNotifier<String>('UTF-8');
-  final _languageText = ValueNotifier<String>('Plain Text');
-  final _diagnosticText = ValueNotifier<String>('0 errors, 0 warnings');
-  final _notificationText = ValueNotifier<String>('0 messages');
+  late final _cursorText = ValueNotifier<String>(_cursorPosition(1, 1));
+  // An encoding's name, never translated.
+  final _encodingText = ValueNotifier<String>(_utf8Encoding);
+  late final _languageText = ValueNotifier<String>(
+    _text('status.plainTextLanguageText.label'),
+  );
+  late final _diagnosticText = ValueNotifier<String>(_diagnostics(0, 0));
+  late final _notificationText = ValueNotifier<String>(_messageCount(0));
+
+  static const _utf8Encoding = 'UTF-8';
+
+  String _cursorPosition(int line, int column) => _text(
+    'status.cursorPositionMessage.text',
+    {'line': line, 'column': column},
+  );
+
+  String _diagnostics(int errors, int warnings) => _text(
+    'status.diagnosticsMessage.text',
+    {'errors': errors, 'warnings': warnings},
+  );
+
+  String _messageCount(int count) =>
+      _text('status.notificationsMessage.text', {'count': count});
 
   /// Guards [deactivate] against running twice — a module may be deactivated
   /// explicitly and then again when the shell disposes its registry, and the
@@ -135,7 +163,7 @@ class ForgeAppModule extends ForgeModule {
       // Activated via Shift+Cmd+E (macOS) or Shift+Ctrl+E.
       ForgeShortcutMenu(
         triggerKey: LogicalKeyboardKey.keyE,
-        label: 'Explorer',
+        label: _text('shortcutMenus.explorerMenuText.label'),
         entries: [
           ForgeShortcutMenuEntry(
             key: LogicalKeyboardKey.keyR,
@@ -175,7 +203,8 @@ class ForgeAppModule extends ForgeModule {
   void _buildActions() {
     final fileSave = ForgeAction(
       id: 'file.save',
-      label: 'Save',
+      title: ForgeText.id('actions.saveAction.label'),
+      textResolver: _texts,
       icon: Icons.save,
       menu: ForgeMenuLocation.file,
       execute: (_) async {
@@ -196,7 +225,8 @@ class ForgeAppModule extends ForgeModule {
 
     final fileSaveAll = ForgeAction(
       id: 'file.saveAll',
-      label: 'Save All',
+      title: ForgeText.id('actions.saveAllAction.label'),
+      textResolver: _texts,
       icon: Icons.save_alt,
       menu: ForgeMenuLocation.file,
       execute: (_) async {
@@ -217,7 +247,8 @@ class ForgeAppModule extends ForgeModule {
 
     final fileClose = ForgeAction(
       id: 'file.close',
-      label: 'Close Tab',
+      title: ForgeText.id('actions.closeTabAction.label'),
+      textResolver: _texts,
       icon: Icons.close,
       menu: ForgeMenuLocation.file,
       execute: (_) async {
@@ -236,7 +267,8 @@ class ForgeAppModule extends ForgeModule {
 
     final fileCloseAll = ForgeAction(
       id: 'file.closeAll',
-      label: 'Close All Tabs',
+      title: ForgeText.id('actions.closeAllTabsAction.label'),
+      textResolver: _texts,
       menu: ForgeMenuLocation.file,
       execute: (_) async {
         final layout = _shell.layout;
@@ -253,7 +285,8 @@ class ForgeAppModule extends ForgeModule {
     // manager holds no text edits, and with no editor active it is disabled.
     final editUndo = ForgeAction(
       id: 'edit.undo',
-      label: 'Undo',
+      title: ForgeText.id('actions.undoAction.label'),
+      textResolver: _texts,
       icon: Icons.undo,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
@@ -269,7 +302,8 @@ class ForgeAppModule extends ForgeModule {
     // manager holds no text edits, and with no editor active it is disabled.
     final editRedo = ForgeAction(
       id: 'edit.redo',
-      label: 'Redo',
+      title: ForgeText.id('actions.redoAction.label'),
+      textResolver: _texts,
       icon: Icons.redo,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
@@ -283,7 +317,8 @@ class ForgeAppModule extends ForgeModule {
 
     final editFindInFiles = ForgeAction(
       id: 'edit.findInFiles',
-      label: 'Find in Files',
+      title: ForgeText.id('actions.findInFilesAction.label'),
+      textResolver: _texts,
       icon: Icons.search,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
@@ -296,7 +331,8 @@ class ForgeAppModule extends ForgeModule {
 
     final viewToggleExplorer = ForgeAction(
       id: 'view.toggleExplorer',
-      label: 'Toggle Explorer',
+      title: ForgeText.id('actions.toggleExplorerAction.label'),
+      textResolver: _texts,
       icon: Icons.folder_outlined,
       menu: ForgeMenuLocation.view,
       execute: (_) async {
@@ -309,7 +345,8 @@ class ForgeAppModule extends ForgeModule {
 
     final viewToggleOutline = ForgeAction(
       id: 'view.toggleOutline',
-      label: 'Toggle Outline',
+      title: ForgeText.id('actions.toggleOutlineAction.label'),
+      textResolver: _texts,
       icon: Icons.account_tree,
       menu: ForgeMenuLocation.view,
       execute: (_) async {
@@ -322,7 +359,8 @@ class ForgeAppModule extends ForgeModule {
 
     final viewToggleProblems = ForgeAction(
       id: 'view.toggleProblems',
-      label: 'Toggle Problems',
+      title: ForgeText.id('actions.toggleProblemsAction.label'),
+      textResolver: _texts,
       icon: Icons.error_outline,
       menu: ForgeMenuLocation.view,
       execute: (_) async {
@@ -335,7 +373,8 @@ class ForgeAppModule extends ForgeModule {
 
     final viewToggleOutput = ForgeAction(
       id: 'view.toggleOutput',
-      label: 'Toggle Output',
+      title: ForgeText.id('actions.toggleOutputAction.label'),
+      textResolver: _texts,
       icon: Icons.terminal,
       menu: ForgeMenuLocation.view,
       execute: (_) async {
@@ -348,7 +387,8 @@ class ForgeAppModule extends ForgeModule {
 
     final viewSplitEditor = ForgeAction(
       id: 'view.splitEditor',
-      label: 'Split Editor',
+      title: ForgeText.id('actions.splitEditorAction.label'),
+      textResolver: _texts,
       icon: Icons.vertical_split,
       menu: ForgeMenuLocation.view,
       execute: (_) async {
@@ -361,11 +401,14 @@ class ForgeAppModule extends ForgeModule {
 
     final helpAbout = ForgeAction(
       id: 'help.about',
-      label: 'About',
+      title: ForgeText.id('actions.aboutAction.label'),
+      textResolver: _texts,
       icon: Icons.info_outline,
       menu: ForgeMenuLocation.help,
       execute: (_) async {
-        _shell.notifications.showInformation('Tom Forge v1.0.0');
+        _shell.notifications.showInformation(
+          _text('actions.aboutMessage.text'),
+        );
         return null;
       },
       isEnabled: () => true,
@@ -374,11 +417,14 @@ class ForgeAppModule extends ForgeModule {
 
     final editToggleComment = ForgeAction(
       id: 'edit.toggleComment',
-      label: 'Toggle Line Comment',
+      title: ForgeText.id('actions.toggleLineCommentAction.label'),
+      textResolver: _texts,
       icon: Icons.comment,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
-        _shell.notifications.showInformation('Toggle Line Comment executed');
+        _shell.notifications.showInformation(
+          _text('actions.lineCommentToggledMessage.text'),
+        );
         return null;
       },
       isEnabled: () => _shell.systemState.activeEditor != null,
@@ -387,11 +433,14 @@ class ForgeAppModule extends ForgeModule {
 
     final editToggleBlockComment = ForgeAction(
       id: 'edit.toggleBlockComment',
-      label: 'Toggle Block Comment',
+      title: ForgeText.id('actions.toggleBlockCommentAction.label'),
+      textResolver: _texts,
       icon: Icons.code,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
-        _shell.notifications.showInformation('Toggle Block Comment executed');
+        _shell.notifications.showInformation(
+          _text('actions.blockCommentToggledMessage.text'),
+        );
         return null;
       },
       isEnabled: () => _shell.systemState.activeEditor != null,
@@ -400,7 +449,8 @@ class ForgeAppModule extends ForgeModule {
 
     final editFormatDocument = ForgeAction(
       id: 'edit.formatDocument',
-      label: 'Format Document',
+      title: ForgeText.id('actions.formatDocumentAction.label'),
+      textResolver: _texts,
       icon: Icons.format_align_left,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
@@ -413,7 +463,8 @@ class ForgeAppModule extends ForgeModule {
 
     final toolsFormatDocument = ForgeAction(
       id: 'tools.formatDocument',
-      label: 'Format Active Document',
+      title: ForgeText.id('actions.formatActiveDocumentAction.label'),
+      textResolver: _texts,
       icon: Icons.auto_fix_high,
       menu: ForgeMenuLocation.tools,
       execute: (_) async {
@@ -426,13 +477,17 @@ class ForgeAppModule extends ForgeModule {
 
     final editorFind = ForgeAction(
       id: 'editor.find',
-      label: 'Find',
+      title: ForgeText.id('actions.findAction.label'),
+      textResolver: _texts,
       icon: Icons.find_in_page,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
         final editor = _shell.systemState.activeEditor;
         if (editor != null) {
-          _shell.notifications.showInformation('Find in ${editor.title}');
+          // The title's value: the notifier itself printed as its class.
+          _shell.notifications.showInformation(
+            _text('actions.findInMessage.text', {'title': editor.title.value}),
+          );
         }
         return null;
       },
@@ -442,7 +497,8 @@ class ForgeAppModule extends ForgeModule {
 
     final editorDeleteLine = ForgeAction(
       id: 'editor.deleteLine',
-      label: 'Delete Line',
+      title: ForgeText.id('actions.deleteLineAction.label'),
+      textResolver: _texts,
       icon: Icons.remove_circle_outline,
       menu: ForgeMenuLocation.edit,
       execute: (_) async {
@@ -453,7 +509,9 @@ class ForgeAppModule extends ForgeModule {
           final editor = _shell.systemState.activeEditor;
           if (editor != null) {
             _shell.notifications.showInformation(
-              'Delete line not available for ${editor.title}',
+              _text('actions.deleteLineUnavailableMessage.text', {
+                'title': editor.title.value,
+              }),
             );
           }
         }
@@ -509,7 +567,7 @@ class ForgeAppModule extends ForgeModule {
         text: _cursorText,
         alignment: StatusBarAlignment.left,
         priority: 100,
-        tooltip: 'Cursor Position',
+        tooltip: _text('status.cursorPositionTooltip.tooltip'),
         isActive: (_) => _shell.systemState.activeEditor != null,
         onTap: () {
           _shell.executeAction('go.line');
@@ -519,11 +577,13 @@ class ForgeAppModule extends ForgeModule {
         text: _encodingText,
         alignment: StatusBarAlignment.left,
         priority: 50,
-        tooltip: 'File Encoding',
+        tooltip: _text('status.encodingTooltip.tooltip'),
         isActive: (_) => true,
         onTap: () {
           _shell.notifications.showInformation(
-            'Encoding: ${_encodingText.value}',
+            _text('status.encodingMessage.text', {
+              'encoding': _encodingText.value,
+            }),
           );
         },
       ),
@@ -531,11 +591,13 @@ class ForgeAppModule extends ForgeModule {
         text: _languageText,
         alignment: StatusBarAlignment.center,
         priority: 100,
-        tooltip: 'Language Mode',
+        tooltip: _text('status.languageTooltip.tooltip'),
         isActive: (_) => _shell.systemState.activeEditor != null,
         onTap: () {
           _shell.notifications.showInformation(
-            'Language: ${_languageText.value}',
+            _text('status.languageMessage.text', {
+              'language': _languageText.value,
+            }),
           );
         },
       ),
@@ -544,7 +606,7 @@ class ForgeAppModule extends ForgeModule {
         icon: Icons.error_outline,
         alignment: StatusBarAlignment.right,
         priority: 100,
-        tooltip: 'Problems',
+        tooltip: _text('status.problemsTooltip.tooltip'),
         isActive: (_) => true,
         onTap: () {
           _shell.layout.openPanel(ForgePanelLocation.bottom);
@@ -555,7 +617,7 @@ class ForgeAppModule extends ForgeModule {
         icon: Icons.notifications_none,
         alignment: StatusBarAlignment.right,
         priority: 90,
-        tooltip: 'Notifications',
+        tooltip: _text('status.notificationsTooltip.tooltip'),
         isActive: (_) => true,
         onTap: () {
           final nm = _shell.notifications;
@@ -591,7 +653,9 @@ class ForgeAppModule extends ForgeModule {
     _subscriptions.add(
       _shell.systemState.onDiagnosticsChanged.listen((_) {
         _updateDiagnosticText();
-        _shellOutputChannel?.appendLine('[Diagnostics] $_diagnosticText');
+        _shellOutputChannel?.appendLine(
+          '[Diagnostics] ${_diagnosticText.value}',
+        );
       }),
     );
 
@@ -609,26 +673,24 @@ class ForgeAppModule extends ForgeModule {
 
   void _updateNotificationText(DefaultNotificationManager nm) {
     final count = nm.history.value.length;
-    _notificationText.value = '$count message${count == 1 ? '' : 's'}';
+    _notificationText.value = _messageCount(count);
   }
 
   void _updateLanguageText() {
     final active = _shell.systemState.activeEditor;
     if (active == null) {
-      _languageText.value = 'Plain Text';
+      _languageText.value = _text('status.plainTextLanguageText.label');
       return;
     }
 
     final ext = active.uri.path.split('.').lastOrNull ?? '';
-    final language = switch (ext.toLowerCase()) {
-      'dart' => 'Dart',
-      'md' => 'Markdown',
-      'yaml' || 'yml' => 'YAML',
-      'json' => 'JSON',
-      'txt' => 'Plain Text',
-      _ => 'Plain Text',
+    _languageText.value = switch (ext.toLowerCase()) {
+      'dart' => _text('status.dartLanguageText.label'),
+      'md' => _text('status.markdownLanguageText.label'),
+      'yaml' || 'yml' => _text('status.yamlLanguageText.label'),
+      'json' => _text('status.jsonLanguageText.label'),
+      _ => _text('status.plainTextLanguageText.label'),
     };
-    _languageText.value = language;
   }
 
   void _updateDiagnosticText() {
@@ -637,7 +699,7 @@ class ForgeAppModule extends ForgeModule {
     final warnings = all
         .where((d) => d.severity == ForgeSeverity.warning)
         .length;
-    _diagnosticText.value = '$errors errors, $warnings warnings';
+    _diagnosticText.value = _diagnostics(errors, warnings);
   }
 
   void _updateCursorListener() {
@@ -650,7 +712,7 @@ class ForgeAppModule extends ForgeModule {
     if (editor is ForgeTextEditor) {
       void listener() {
         final pos = editor.cursorPosition.value;
-        _cursorText.value = 'Ln ${pos.line + 1}, Col ${pos.column + 1}';
+        _cursorText.value = _cursorPosition(pos.line + 1, pos.column + 1);
       }
 
       editor.cursorPosition.addListener(listener);
@@ -659,7 +721,7 @@ class ForgeAppModule extends ForgeModule {
       };
       listener();
     } else {
-      _cursorText.value = 'Ln 1, Col 1';
+      _cursorText.value = _cursorPosition(1, 1);
     }
   }
 
@@ -707,15 +769,18 @@ class ForgeAppModule extends ForgeModule {
   }
 
   void _setupOutputChannels() {
-    _shellOutputChannel = _shell.output.create('Forge Shell');
-    _moduleOutputChannel = _shell.output.create('Tom Forge Module');
+    final output = _shell.output;
+    _shellOutputChannel = output.create(_text('output.shellChannelText.label'));
+    _moduleOutputChannel = output.create(
+      _text('output.moduleChannelText.label'),
+    );
     _editorChannels
       ..clear()
       ..addAll({
-        'dart': _shell.output.create('Dart Editor'),
-        'md': _shell.output.create('Markdown Editor'),
-        'yaml': _shell.output.create('YAML Editor'),
-        'txt': _shell.output.create('Text Editor'),
+        'dart': output.create(_text('output.dartEditorChannelText.label')),
+        'md': output.create(_text('output.markdownEditorChannelText.label')),
+        'yaml': output.create(_text('output.yamlEditorChannelText.label')),
+        'txt': output.create(_text('output.textEditorChannelText.label')),
       });
 
     _shellOutputChannel?.appendLine('[Forge Shell] Runtime initialized');
@@ -723,7 +788,9 @@ class ForgeAppModule extends ForgeModule {
   }
 
   void _createDefaultTerminal() {
-    final terminalChannel = _shell.output.create('Terminal Log');
+    final terminalChannel = _shell.output.create(
+      _text('output.terminalLogChannelText.label'),
+    );
     terminalChannel.appendLine('[Terminal] Session started');
     final shellPath = _defaultShellPath();
     _shell.terminals.create(
@@ -745,7 +812,9 @@ class ForgeAppModule extends ForgeModule {
 
   String _defaultShellName(String shellPath) {
     final segment = shellPath.split(Platform.isWindows ? r'\' : '/').last;
-    return segment.isEmpty ? 'shell' : segment;
+    return segment.isEmpty
+        ? _text('terminals.defaultShellNameText.label')
+        : segment;
   }
 
   void _logActiveEditor(String reason) {
@@ -809,32 +878,36 @@ class ForgeAppModule extends ForgeModule {
     final editor = _shell.systemState.activeEditor;
     if (editor is! ForgeTextEditor) {
       _shell.notifications.showWarning(
-        'Formatting is only available for text editors.',
+        _text('format.textEditorsOnlyMessage.text'),
       );
       return;
     }
 
     final current = editor.getContent();
     if (current == null) {
-      _shell.notifications.showWarning('No editable text content available.');
+      _shell.notifications.showWarning(_text('format.noContentMessage.text'));
       return;
     }
 
     final formatted = _formatEditorContent(editor, current);
     if (formatted == current) {
-      _shell.notifications.showInformation('Document is already formatted.');
+      _shell.notifications.showInformation(
+        _text('format.alreadyFormattedMessage.text'),
+      );
       return;
     }
 
     final applied = _applyFormattedContent(editor, formatted);
     if (!applied) {
       _shell.notifications.showWarning(
-        'Formatting is not supported for this editor type.',
+        _text('format.unsupportedEditorMessage.text'),
       );
       return;
     }
 
-    _shell.notifications.showInformation('Formatted ${editor.title.value}.');
+    _shell.notifications.showInformation(
+      _text('format.formattedMessage.text', {'title': editor.title.value}),
+    );
   }
 
   String _formatEditorContent(ForgeEditor editor, String content) {
@@ -862,7 +935,7 @@ class ForgeAppModule extends ForgeModule {
     if (editor is ForgePlainTextEditor) {
       editor.session
         ..endGesture()
-        ..edit(content, 'Format')
+        ..edit(content, _text('format.undoText.label'))
         ..endGesture();
       return true;
     }

@@ -55,10 +55,21 @@ import 'forge_app_module.dart';
 /// the first widget.
 const String forgeAppTextResources = 'assets/resources/tom_forge_app_en.json';
 
+/// The asset of Tom Forge's assembled authorization file (`buildkit
+/// :tom-resources`, from the same mounts; no policy), installed before the
+/// first widget.
+const String forgeAppAuthorization = 'assets/resources/tom_forge_app_auth.json';
+
 /// The scope the panel shell's module is constructed in, which
 /// `buildkit.yaml` mounts the shell's texts and authorization declarations
 /// under.
 const String forgeShellScope = 'shell';
+
+/// The scope Tom Forge's own texts and authorization declarations are
+/// mounted under (`buildkit.yaml`), its package's name: the application
+/// module ([ForgeAppModule]) is constructed in it, and the tom_forge
+/// application's tab titles are read under it.
+const String forgeAppScope = 'tom_forge_app';
 
 /// What a host adds to Tom Forge: modules activated and registered after
 /// Forge's own, and applications added after the tom_forge application.
@@ -462,8 +473,10 @@ Future<ForgeSuite> composeForgeSuite({
                       ),
               ),
             );
-  final appModule = ForgeAppModule(
-    workspaceRootUri: Directory(workspaceRoot).uri,
+  // Constructed in the scope its texts are mounted under (buildkit.yaml).
+  final appModule = forgeInScope(
+    forgeAppScope,
+    () => ForgeAppModule(workspaceRootUri: Directory(workspaceRoot).uri),
   );
   final suite = ForgeSuite._(
     shell: shell,
@@ -661,6 +674,8 @@ bool _fileEditorsClaim(DefaultShellApi shell, Uri uri) {
 ForgeApplication _forgeApplication(ForgeSuite suite) {
   final modules = suite.shell.modules;
   final website = suite._websiteModule;
+  // The application's own texts: its tabs, read where they are mounted.
+  final texts = forgeInScope(forgeAppScope, ForgeTextScope.new);
   return ForgeApplication(
     id: forgeApplicationId,
     title: 'Tom Forge',
@@ -672,7 +687,7 @@ ForgeApplication _forgeApplication(ForgeSuite suite) {
           ...forgeContributedPanelTabs(modules, ForgePanelLocation.left),
           if (website != null)
             PanelTabConfig(
-              title: 'Website',
+              title: texts.text('panels.websiteTab.text'),
               icon: Icons.public,
               sections: [
                 website.controlView!,
@@ -692,7 +707,7 @@ ForgeApplication _forgeApplication(ForgeSuite suite) {
           ...forgeContributedPanelTabs(modules, ForgePanelLocation.bottom),
           if (website != null)
             PanelTabConfig(
-              title: 'Web Preview',
+              title: texts.text('panels.webPreviewTab.text'),
               icon: Icons.web,
               sections: [website.previewView!],
             ),
