@@ -2051,6 +2051,11 @@
       "packagesMessage": {
         "text": "@{..packageCountMessage.${count|plural}} to install"
       }
+    },
+    "title": {
+      "readOnlyText": {
+        "label": "read-only"
+      }
     }
   },
   "tom_forge_office_zetaoffice": {
@@ -2076,6 +2081,11 @@
       },
       "showDocumentButton": {
         "label": "Show the document"
+      }
+    },
+    "title": {
+      "readOnlyText": {
+        "label": "ZetaOffice, read-only"
       }
     }
   },
