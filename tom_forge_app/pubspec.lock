@@ -1241,7 +1241,7 @@ packages:
       path: "../../tom_ai/core/tom_flutter_ui"
       relative: true
     source: path
-    version: "1.13.0"
+    version: "1.14.0"
   tom_forge_command_palette:
     dependency: "direct main"
     description:
@@ -1557,14 +1557,14 @@ packages:
       path: "../../tom_ai/core/tom_resource_testing"
       relative: true
     source: path
-    version: "0.5.2"
+    version: "0.6.0"
   tom_som_dart_runtime:
     dependency: transitive
     description:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.15.0"
+    version: "1.16.0"
   tom_terminal_view:
     dependency: transitive
     description:
