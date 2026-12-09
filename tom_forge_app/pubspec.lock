@@ -1465,7 +1465,7 @@ packages:
       path: "../../tom_ai/basics/tom_github_api"
       relative: true
     source: path
-    version: "1.6.0"
+    version: "1.6.1"
   tom_highlight_js:
     dependency: "direct main"
     description:
@@ -1578,7 +1578,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.22.0"
+    version: "1.26.0"
   tom_terminal_view:
     dependency: transitive
     description:
