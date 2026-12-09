@@ -564,6 +564,9 @@ class _MockEditor implements ForgeEditor {
   Set<String> get supportedActionIds => const {};
 
   @override
+  Set<String> get ownEditingActionIds => const {};
+
+  @override
   bool isActionEnabled(String actionId) => false;
 
   @override

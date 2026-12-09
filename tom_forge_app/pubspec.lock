@@ -165,10 +165,10 @@ packages:
     dependency: transitive
     description:
       name: csv
-      sha256: "2e0a52fb729f2faacd19c9c0c954ff450bba37aa8ab999410309e2342e7013a2"
+      sha256: "0a70422980f1f9b46e806ec502f4d331e12ea81cdd7f1259807e0a372cbdf1e5"
       url: "https://pub.dev"
     source: hosted
-    version: "8.0.0"
+    version: "8.0.2"
   cupertino_icons:
     dependency: "direct main"
     description:
@@ -1137,10 +1137,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "80f9580786bb1be040b52d9dd6f5cccea36c98edc8e0a848118406a88b87c858"
+      sha256: "3a3e3188d0936ed3246c42444cc6e70607d5fce4c4a56a42c90afe7177f7e36d"
       url: "https://pub.dev"
     source: hosted
-    version: "2.56.0"
+    version: "2.57.0"
   tom_configuration_ui:
     dependency: transitive
     description:
@@ -1154,7 +1154,7 @@ packages:
       path: "../../tom_ai/core/tom_core_kernel"
       relative: true
     source: path
-    version: "1.15.0"
+    version: "1.15.1"
   tom_core_kernel_base:
     dependency: transitive
     description:
@@ -1203,10 +1203,10 @@ packages:
     dependency: transitive
     description:
       name: tom_doc_specs
-      sha256: a8cbaca983258398558e0a960cc247c298830bbac89659bac9a206138d342b59
+      sha256: bd78766f059158c93483765edccd494f320768207f60a3c38c0497b0a0365049
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.1"
+    version: "0.5.4"
   tom_editors_shared:
     dependency: "direct main"
     description:
@@ -1248,14 +1248,14 @@ packages:
       path: "../../tom_ai/core/tom_flutter_ui"
       relative: true
     source: path
-    version: "1.17.0"
+    version: "1.18.0"
   tom_flutter_ui_forms:
     dependency: transitive
     description:
       path: "../../tom_ai/core/tom_flutter_ui_forms"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "1.0.1"
   tom_forge_command_palette:
     dependency: "direct main"
     description:
@@ -1465,7 +1465,7 @@ packages:
       path: "../../tom_ai/basics/tom_github_api"
       relative: true
     source: path
-    version: "1.5.0"
+    version: "1.6.0"
   tom_highlight_js:
     dependency: "direct main"
     description:
@@ -1561,24 +1561,24 @@ packages:
     dependency: transitive
     description:
       name: tom_reflection
-      sha256: e62855bfd80dcac1e6b6236231fb50b513aafd3385ba0e503aa8342103075818
+      sha256: f589b4852ac7c9485f788178a3d34949b9fc57fa8bfa3354d39756d5a385037b
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.2"
+    version: "1.2.0"
   tom_resource_testing:
     dependency: "direct dev"
     description:
       path: "../../tom_ai/core/tom_resource_testing"
       relative: true
     source: path
-    version: "0.7.1"
+    version: "0.8.0"
   tom_som_dart_runtime:
     dependency: transitive
     description:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.19.0"
+    version: "1.22.0"
   tom_terminal_view:
     dependency: transitive
     description:
@@ -1604,10 +1604,10 @@ packages:
     dependency: transitive
     description:
       name: tom_todo_model
-      sha256: f13c583e619e7ce40e55fdcd5446b6615241c379197e5785f1ababc8f29dc0f9
+      sha256: "737a5eba72d587554ddf34689c8e8f6cf15ac3659d05c5abdf890d815c2482a3"
       url: "https://pub.dev"
     source: hosted
-    version: "7.0.0"
+    version: "7.1.0"
   tom_todo_ui:
     dependency: transitive
     description:
@@ -1693,10 +1693,10 @@ packages:
     dependency: transitive
     description:
       name: uuid
-      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+      sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"
       url: "https://pub.dev"
     source: hosted
-    version: "4.6.0"
+    version: "4.7.0"
   validators2:
     dependency: transitive
     description:
