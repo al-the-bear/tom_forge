@@ -1,12 +1,12 @@
 // REPO-WIDE GUARD (tom_forge_app) — every editor of the platform (the
-// libraries in tom_forge_modules, cloned at tom_ai/forge_modules, and the
+// libraries in tom_forge_modules, cloned at tom_ai/modules_forge, and the
 // application's packages in tom_forge) is placed in the editor component
 // contract: a document editor runs the undo
 // conformance harness, a surface extends ForgeSurfaceEditor, and every
 // editor component carries its debug trail, web build check and embedding
 // documentation.
 //
-// The contract is `tom_ai/forge_modules/_agent_guidelines/editor_component_contract.md`;
+// The contract is `tom_ai/modules_forge/_agent_guidelines/editor_component_contract.md`;
 // the register below is its §2 table. It reads the source (class
 // declarations, test files), so it needs no editor to be constructed. It
 // skips when the repo root is not reachable.
@@ -73,14 +73,14 @@ class _Class {
 }
 
 /// The two repositories of the platform, found from the working directory:
-/// the libraries (`tom_forge_modules`, cloned at `tom_ai/forge_modules`) and
+/// the libraries (`tom_forge_modules`, cloned at `tom_ai/modules_forge`) and
 /// the application (`tom_forge`); null when either is not reachable.
 List<Directory>? _repoRoots() {
   var dir = Directory.current.absolute;
   for (var i = 0; i < 4; i++) {
     if (File('${dir.path}/tom_repository.yaml').existsSync() &&
         Directory('${dir.path}/tom_forge_app').existsSync()) {
-      final modules = Directory('${dir.parent.path}/tom_ai/forge_modules');
+      final modules = Directory('${dir.parent.path}/tom_ai/modules_forge');
       if (!File('${modules.path}/tom_repository.yaml').existsSync() ||
           !Directory('${modules.path}/tom_forge_ui').existsSync()) {
         return null;

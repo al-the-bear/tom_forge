@@ -7,8 +7,8 @@ configuration compatibility, testing, debug mode and context-menu
 contributions — apply to the application too and live with the libraries in
 `tom_forge_modules`:
 
-- [Platform guidelines index](../../tom_ai/forge_modules/_agent_guidelines/index.md)
-  (`tom_ai/forge_modules/_agent_guidelines/`)
+- [Platform guidelines index](../../tom_ai/modules_forge/_agent_guidelines/index.md)
+  (`tom_ai/modules_forge/_agent_guidelines/`)
 
 The application's own guards (`tom_forge_app/test/platform_layering_test.dart`,
 `editor_component_contract_test.dart`, the licence and vendored-component

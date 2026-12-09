@@ -1,5 +1,5 @@
 // REPO-WIDE GUARD (tom_forge_app) — no package of the Forge platform (the
-// libraries in tom_forge_modules, cloned at tom_ai/forge_modules, and the
+// libraries in tom_forge_modules, cloned at tom_ai/modules_forge, and the
 // application's packages in tom_forge) resolves a tom_* version behind one
 // already in the pub cache.
 //
@@ -57,7 +57,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Packages whose presence identifies the tom_forge repo root (the
 /// application) and the tom_forge_modules root (the libraries, cloned at
-/// `tom_ai/forge_modules` beside it).
+/// `tom_ai/modules_forge` beside it).
 const _repoMarkers = ['tom_forge_app', 'tom_forge_ui_test'];
 const _modulesMarkers = ['tom_forge_ui', 'tom_forge_core'];
 
@@ -129,7 +129,7 @@ List<Directory>? _repoRoots() {
   var dir = Directory.current.absolute;
   for (var i = 0; i < 6; i++) {
     if (_repoMarkers.every((p) => Directory('${dir.path}/$p').existsSync())) {
-      final modules = Directory('${dir.parent.path}/tom_ai/forge_modules');
+      final modules = Directory('${dir.parent.path}/tom_ai/modules_forge');
       if (!_modulesMarkers.every(
         (p) => Directory('${modules.path}/$p').existsSync(),
       )) {

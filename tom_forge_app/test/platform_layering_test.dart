@@ -1,10 +1,10 @@
 // REPO-WIDE GUARD (tom_forge_app) — every package of the platform (the
-// libraries in tom_forge_modules, cloned at tom_ai/forge_modules, and the
+// libraries in tom_forge_modules, cloned at tom_ai/modules_forge, and the
 // application's packages in tom_forge) sits in its layer of the platform
 // architecture and depends only downwards.
 //
 // The layers, their contracts and the rules are
-// `tom_ai/forge_modules/_agent_guidelines/platform_architecture.md` §1 and §3; the
+// `tom_ai/modules_forge/_agent_guidelines/platform_architecture.md` §1 and §3; the
 // table below is that document's table. A package the table does not know
 // fails PL-1, so a new package is placed on purpose, not by accident.
 //
@@ -306,14 +306,14 @@ class _Package {
 }
 
 /// The two repositories of the platform, found from the working directory:
-/// the libraries (`tom_forge_modules`, cloned at `tom_ai/forge_modules`) and
+/// the libraries (`tom_forge_modules`, cloned at `tom_ai/modules_forge`) and
 /// the application (`tom_forge`); null when either is not reachable.
 List<Directory>? _repoRoots() {
   var dir = Directory.current.absolute;
   for (var i = 0; i < 4; i++) {
     if (File('${dir.path}/tom_repository.yaml').existsSync() &&
         Directory('${dir.path}/tom_forge_app').existsSync()) {
-      final modules = Directory('${dir.parent.path}/tom_ai/forge_modules');
+      final modules = Directory('${dir.parent.path}/tom_ai/modules_forge');
       if (!File('${modules.path}/tom_repository.yaml').existsSync() ||
           !Directory('${modules.path}/tom_forge_ui').existsSync()) {
         return null;

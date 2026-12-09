@@ -7,7 +7,7 @@ one desktop tool, one quest application per open quest included, and
 The libraries it is built from — the editor components, the panel shell, the
 modules and their testing packages — live in the repository
 [tom_forge_modules](https://github.com/al-the-bear/tom_forge_modules), cloned
-at `tom_ai/forge_modules` beside this repository's `tom_forge`. The packages,
+at `tom_ai/modules_forge` beside this repository's `tom_forge`. The packages,
 their layers and the contracts between them are described there, in
 `_agent_guidelines/platform_architecture.md`.
 

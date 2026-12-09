@@ -79,10 +79,10 @@ const _fallbackHolders = {
 final _fallback = RegExp(r'\bForgeText\(');
 
 /// The two repositories' roots: tom_forge (this package's parent) and
-/// tom_forge_modules (cloned at tom_ai/forge_modules beside it).
+/// tom_forge_modules (cloned at tom_ai/modules_forge beside it).
 Map<String, String>? _roots() {
   final forge = p.normalize(p.join(Directory.current.path, '..'));
-  final modules = p.normalize(p.join(forge, '..', 'tom_ai', 'forge_modules'));
+  final modules = p.normalize(p.join(forge, '..', 'tom_ai', 'modules_forge'));
   if (!Directory(p.join(modules, 'tom_forge_shell')).existsSync()) return null;
   return {'tom_forge': forge, 'tom_forge_modules': modules};
 }
@@ -122,7 +122,7 @@ void main() {
 
   final roots = _roots();
   final skip = roots == null
-      ? 'tom_forge_modules is not cloned at tom_ai/forge_modules'
+      ? 'tom_forge_modules is not cloned at tom_ai/modules_forge'
       : null;
 
   test('RA-2: every migrated package has its resource files and coverage '

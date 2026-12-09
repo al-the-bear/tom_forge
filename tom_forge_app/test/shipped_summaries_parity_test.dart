@@ -3,7 +3,7 @@
 /// pair `tom_dart_editor_test` builds and checks (its `shipped_summaries_test`
 /// SUM-1 and SUM-3), byte for byte
 /// (`tom_dart_analysis/doc/package_summary_generation.md`). The library
-/// package lives in tom_forge_modules, cloned at `tom_ai/forge_modules`; the
+/// package lives in tom_forge_modules, cloned at `tom_ai/modules_forge`; the
 /// check skips when that clone is not reachable.
 library;
 
@@ -19,7 +19,7 @@ const _packages = 'assets/summaries/dart-editor/packages.sum';
 const _pair = [_sdk, '$_sdk.stamp', _packages, '$_packages.stamp'];
 
 /// `tom_dart_editor_test`, which builds the pair, beside this repository.
-const _source = '../../tom_ai/forge_modules/tom_dart_editor_test';
+const _source = '../../tom_ai/modules_forge/tom_dart_editor_test';
 
 void main() {
   test(
