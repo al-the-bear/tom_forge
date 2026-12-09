@@ -331,13 +331,6 @@ void main() {
     group('Row 2 widget: adapters apply options in buildMain', () {
       testWidgets('016: ForgeMdEditor buildMain creates MdEditor with theme options',
           (tester) async {
-        // Suppress overflow errors in test environment
-        final oldOnError = FlutterError.onError;
-        FlutterError.onError = (details) {
-          if (details.toString().contains('overflowed')) return;
-          oldOnError?.call(details);
-        };
-
         final controller = MdEditorController(
           initialMarkdown: '# Hello',
           uri: Uri.parse('file:///test.md'),
@@ -371,18 +364,10 @@ void main() {
 
         editor.dispose();
         controller.dispose();
-        FlutterError.onError = oldOnError;
       });
 
       testWidgets('017: ForgeDartEditor buildMain creates DartCodeEditor with theme options',
           (tester) async {
-        // Suppress overflow errors in test environment
-        final oldOnError = FlutterError.onError;
-        FlutterError.onError = (details) {
-          if (details.toString().contains('overflowed')) return;
-          oldOnError?.call(details);
-        };
-
         final controller = DartCodeController(
           initialCode: 'void main() {}',
           uri: Uri.parse('file:///test.dart'),
@@ -416,7 +401,6 @@ void main() {
 
         editor.dispose();
         controller.dispose();
-        FlutterError.onError = oldOnError;
       });
     });
   });
