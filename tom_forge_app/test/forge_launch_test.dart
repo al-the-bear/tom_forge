@@ -12,7 +12,7 @@ import 'package:tom_forge_shell/tom_forge_shell.dart'
     show DefaultLayoutController, DefaultShellApi, ForgePreferencesService;
 
 void main() {
-  test('FL-1: --workspace, files and --trail are read; without a folder the '
+  test('LAUNCH-1: --workspace, files and --trail are read; without a folder the '
       'first file\'s is taken', () {
     final a = ForgeLaunch.parse([
       '--workspace=/ws',
@@ -41,7 +41,7 @@ void main() {
     );
   });
 
-  test('FL-2: the files named on the command line open with the user\'s '
+  test('LAUNCH-2: the files named on the command line open with the user\'s '
       'file-type defaults applied', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'flutter.forge.files.typeDefaults':
