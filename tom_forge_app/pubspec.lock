@@ -1473,6 +1473,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  tom_llm:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/basics/tom_llm"
+      relative: true
+    source: path
+    version: "0.1.2"
   tom_md_docspecs:
     dependency: transitive
     description:
@@ -1528,7 +1535,7 @@ packages:
       path: "../../tom_ai/modules/tom_office_protocol"
       relative: true
     source: path
-    version: "0.6.0"
+    version: "0.7.0"
   tom_office_zetaoffice:
     dependency: "direct main"
     description:
@@ -1578,7 +1585,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.28.0"
+    version: "1.23.1"
   tom_terminal_view:
     dependency: transitive
     description:
@@ -1615,6 +1622,20 @@ packages:
       relative: true
     source: path
     version: "0.2.0"
+  tom_tool_installer:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/basics/tom_tool_installer"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_tool_installer_ui:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules/tom_tool_installer_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_ui_controls:
     dependency: transitive
     description:
