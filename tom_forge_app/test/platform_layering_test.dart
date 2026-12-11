@@ -256,9 +256,13 @@ const Map<String, Map<String, String>> _adapterExtras =
       'tom_forge_office_lok': {
         'tom_file_session':
             'the binary save rules the host hands the editor (TomBinaryFiles)',
-        'crypto':
-            'the install runner\'s SHA-256 check of a managed LibreOffice '
-            'download against its published hash',
+        'tom_tool_installer':
+            'LibreOffice\'s route runner (TomRouteInstaller), its descriptor '
+            'and detection: the one install package for external tools, '
+            'pure Dart (tom_ai/basics)',
+        'tom_tool_installer_ui':
+            'LibreOffice\'s install help and the confirmation every install '
+            'needs (publisher, terms, what goes where)',
       },
       'tom_forge_office_zetaoffice': {
         'tom_office_editor':
