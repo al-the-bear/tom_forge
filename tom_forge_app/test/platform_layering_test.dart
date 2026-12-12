@@ -191,11 +191,11 @@ const String _configurationTiles = 'tom_configuration_ui';
 /// What the configuration tiles take beyond the kit, the shared look and
 /// `tom_forge_core` (PL-12), each with why.
 const Map<String, String> _configurationTilesExtras = <String, String>{
-  'tom_flutter_ui':
+  'tom_flutter_ui_forms':
       'the declarative form system\'s field widgets the editors are built '
       'on (TomFormFieldFamily, TomField, TomFormStyleScope) and its label '
       'resolution (TomCtr, TomFormLabels)',
-  'tom_core_kernel':
+  'tom_core_kernel_base':
       'Tom Core\'s text resources the labels are resolved through '
       '(TomTextResourceProvider, appResourcesRevision) and the observables '
       'the fields are watched with',
@@ -739,8 +739,8 @@ void main() {
     });
 
     test('PL-12: the configuration tiles take the kit, the shared look, '
-        'tom_forge_core, tom_flutter_ui and tom_core_kernel only, never '
-        'the shell', () {
+        'tom_forge_core, tom_flutter_ui_forms and tom_core_kernel_base only, '
+        'never the shell', () {
       if (!reachable()) return;
       final tiles = packages[_configurationTiles];
       expect(tiles, isNotNull);
