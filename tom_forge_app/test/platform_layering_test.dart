@@ -45,6 +45,9 @@ const Map<String, int> _layers = <String, int>{
   // The terminal without Forge: a shell in a pseudo-terminal and the xterm
   // widget (see PL-10); tom_forge_terminal is its adapter.
   'tom_terminal_view': 2,
+  // The MD Browser as a component of its own (Webwork D39 route 2): no
+  // Forge package, no webview (see PL-13).
+  'tom_md_browser_editor': 2,
   // 3 The shared look: one rendering of the kit's models, no layout; the
   // editor adapters: the layer-2 editors as Forge editors over the kit, with
   // their editor types (see PL-8).
@@ -191,11 +194,11 @@ const String _configurationTiles = 'tom_configuration_ui';
 /// What the configuration tiles take beyond the kit, the shared look and
 /// `tom_forge_core` (PL-12), each with why.
 const Map<String, String> _configurationTilesExtras = <String, String>{
-  'tom_flutter_ui':
+  'tom_flutter_ui_forms':
       'the declarative form system\'s field widgets the editors are built '
       'on (TomFormFieldFamily, TomField, TomFormStyleScope) and its label '
       'resolution (TomCtr, TomFormLabels)',
-  'tom_core_kernel':
+  'tom_core_kernel_base':
       'Tom Core\'s text resources the labels are resolved through '
       '(TomTextResourceProvider, appResourcesRevision) and the observables '
       'the fields are watched with',
@@ -238,8 +241,8 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the PDFium engine the editor runs on (its one engine: no pdf.js, '
             'no webview)',
         'tom_file_session':
-            'the binary save rules (TomBinaryFileAccess, '
-            'TomFileSystemBinaryFiles)',
+            'the binary save rules and the storage hook (TomBinaryFileAccess, '
+            'TomDocumentStorage)',
         'tom_file_system':
             'the application\'s file system, for files without a local path',
       },
@@ -248,8 +251,8 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the view host every PDF view shares (TomPdfViewHost), never '
             'the PDFium engine',
         'tom_file_session':
-            'the binary save rules and the content server '
-            '(TomBinaryFileAccess, TomLocalContentServer)',
+            'the binary save rules, the storage hook and the content server '
+            '(TomBinaryFileAccess, TomDocumentStorage, TomLocalContentServer)',
         'tom_file_system':
             'the application\'s file system, for files without a local path',
       },
@@ -269,8 +272,10 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the host interface the ZetaOffice route runs on '
             '(TomOfficeEditorHost), shared with the native route',
         'tom_file_session':
-            'the binary save rules the host hands the editor (TomBinaryFiles, '
-            'TomBinaryFileAccess)',
+            'the binary save rules the host hands the editor and the storage '
+            'hook (TomBinaryFiles, TomBinaryFileAccess, TomDocumentStorage)',
+        'tom_file_system':
+            'the application\'s file system, for files without a local path',
       },
     };
 
@@ -547,7 +552,8 @@ void main() {
         'tom_editors_shared',
         // The coverage checks of its resource files and the grades its
         // tests install (workspace guideline ui_authorization.md section 8):
-        // pure Dart on tom_core_kernel, which the kit already brings.
+        // pure Dart on tom_core_kernel, in the tests only (the kit itself
+        // takes the kernel's base).
         'tom_resource_testing',
       };
       expect(
@@ -660,6 +666,28 @@ void main() {
       );
     });
 
+    test('PL-13: the MD Browser component takes no Forge package and no '
+        'webview', () {
+      if (!reachable()) return;
+      final browser = packages['tom_md_browser_editor'];
+      expect(browser, isNotNull);
+      expect(
+        {
+          for (final d in browser!.dependencies)
+            if (!d.dev &&
+                (packages.containsKey(d.name) || d.name.contains('webview')))
+              d.name,
+        },
+        isEmpty,
+        reason:
+            'tom_md_browser_editor is shared by Webwork, the quest '
+            'applications and the remote-control application: Markdown and '
+            'the review notation rendered natively, without the shell, the '
+            'umbrella or a webview (webwork D39 §2.1, '
+            'platform_architecture.md §1).',
+      );
+    });
+
     test('PL-11: a view takes the kit and light shared packages only, and '
         'the panel shell takes no view', () {
       if (!reachable()) return;
@@ -737,8 +765,8 @@ void main() {
     });
 
     test('PL-12: the configuration tiles take the kit, the shared look, '
-        'tom_forge_core, tom_flutter_ui and tom_core_kernel only, never '
-        'the shell', () {
+        'tom_forge_core, tom_flutter_ui_forms and tom_core_kernel_base only, '
+        'never the shell', () {
       if (!reachable()) return;
       final tiles = packages[_configurationTiles];
       expect(tiles, isNotNull);
