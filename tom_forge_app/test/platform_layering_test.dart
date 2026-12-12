@@ -549,7 +549,8 @@ void main() {
         'tom_editors_shared',
         // The coverage checks of its resource files and the grades its
         // tests install (workspace guideline ui_authorization.md section 8):
-        // pure Dart on tom_core_kernel, which the kit already brings.
+        // pure Dart on tom_core_kernel, in the tests only (the kit itself
+        // takes the kernel's base).
         'tom_resource_testing',
       };
       expect(
