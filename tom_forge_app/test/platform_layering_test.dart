@@ -45,6 +45,9 @@ const Map<String, int> _layers = <String, int>{
   // The terminal without Forge: a shell in a pseudo-terminal and the xterm
   // widget (see PL-10); tom_forge_terminal is its adapter.
   'tom_terminal_view': 2,
+  // The MD Browser as a component of its own (Webwork D39 route 2): no
+  // Forge package, no webview (see PL-13).
+  'tom_md_browser_editor': 2,
   // 3 The shared look: one rendering of the kit's models, no layout; the
   // editor adapters: the layer-2 editors as Forge editors over the kit, with
   // their editor types (see PL-8).
@@ -660,6 +663,28 @@ void main() {
             'a pseudo-terminal and the xterm widget); Forge\'s Terminal view, '
             'the terminal managers and their registration are its adapter\'s, '
             'tom_forge_terminal (platform_architecture.md §1).',
+      );
+    });
+
+    test('PL-13: the MD Browser component takes no Forge package and no '
+        'webview', () {
+      if (!reachable()) return;
+      final browser = packages['tom_md_browser_editor'];
+      expect(browser, isNotNull);
+      expect(
+        {
+          for (final d in browser!.dependencies)
+            if (!d.dev &&
+                (packages.containsKey(d.name) || d.name.contains('webview')))
+              d.name,
+        },
+        isEmpty,
+        reason:
+            'tom_md_browser_editor is shared by Webwork, the quest '
+            'applications and the remote-control application: Markdown and '
+            'the review notation rendered natively, without the shell, the '
+            'umbrella or a webview (webwork D39 §2.1, '
+            'platform_architecture.md §1).',
       );
     });
 
