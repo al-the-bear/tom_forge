@@ -1535,7 +1535,7 @@ packages:
       path: "../../tom_ai/modules/tom_office_protocol"
       relative: true
     source: path
-    version: "0.7.0"
+    version: "0.8.0"
   tom_office_zetaoffice:
     dependency: "direct main"
     description:
@@ -1585,7 +1585,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.23.1"
+    version: "1.29.0"
   tom_terminal_view:
     dependency: transitive
     description:
