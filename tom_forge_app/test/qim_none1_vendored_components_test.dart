@@ -219,9 +219,11 @@ const _skipped = {
   'release',
 };
 
-/// Every Dart package of [workspace] by its pubspec `name:`, down to six
-/// levels (a package's folder need not be its name: `tsm` is
-/// `tom_secrets_tsm`).
+/// Every package of [workspace], down to six levels: a Dart package by its
+/// pubspec `name:` (its folder need not be its name: `tsm` is
+/// `tom_secrets_tsm`), a native project (a `buildkit.yaml` without a
+/// pubspec, such as the C program `tom_secrets_service_host`) by its folder's
+/// name.
 Map<String, Directory> _packageIndex(Directory workspace) {
   final index = <String, Directory>{};
   void visit(Directory dir, int depth) {
@@ -232,6 +234,8 @@ Map<String, Directory> _packageIndex(Directory workspace) {
         multiLine: true,
       ).firstMatch(pubspec.readAsStringSync());
       if (m != null) index.putIfAbsent(m.group(1)!, () => dir);
+    } else if (File(p.join(dir.path, 'buildkit.yaml')).existsSync()) {
+      index.putIfAbsent(p.basename(dir.path), () => dir);
     }
     if (depth == 6) return;
     final List<FileSystemEntity> children;
@@ -267,7 +271,9 @@ String? _rowNaming(File notice, String folder) {
 }
 
 /// What is wrong with the binaries layer's [rows] against the packages of
-/// [index]: a row without a package, a package not in the workspace, a
+/// [index] (a row may name several packages, comma-separated, when its
+/// binaries are built from them together): a row without a package, a
+/// package not in the workspace, a
 /// vendored component without a row in its package's `THIRD_PARTY.md`,
 /// without a licence file, with a licence outside the admitted families, or
 /// MPL-2.0 without its source location.
@@ -284,45 +290,59 @@ List<String> _binaryProblems(
       continue;
     }
     if (package == '-') continue; // a script of the binaries repository
-    final root = index[package];
-    if (root == null) {
-      problems.add(
-        'tom_binaries/LICENSE: $package (${row.binaries}) is not a package '
-        'of this workspace, so what it vendors cannot be checked.',
-      );
-      continue;
+    for (final name in package.split(',').map((n) => n.trim())) {
+      problems.addAll(_packageProblems(row, name, index));
     }
-    final notice = File(p.join(root.path, 'THIRD_PARTY.md'));
-    for (final c in _componentsOf(package, root)) {
-      final id = '$package/${c.folder}';
-      final line = _rowNaming(notice, c.folder);
-      if (line == null) {
-        problems.add(
-          '$id ships in ${row.binaries} but $package/THIRD_PARTY.md has no '
-          'row for it.',
-        );
-      }
-      if (c.licences.isEmpty) problems.add('$id carries no licence file.');
-      for (final file in c.licences) {
-        final text = file.readAsStringSync();
-        if (_admittedFamily(text) != null) continue;
-        if (tomClassifyLicence(text) == TomLicence.mpl2) {
-          final sourced =
-              File(p.join(root.path, c.folder, 'SOURCE.md')).existsSync() ||
-              (line?.contains(RegExp(r'https?://')) ?? false);
-          if (!sourced) {
-            problems.add(
-              '$id is MPL-2.0 but names no source location (a SOURCE.md '
-              'beside it or a URL in its THIRD_PARTY row; MPL-2.0 §3.2(a)).',
-            );
-          }
-          continue;
+  }
+  return problems;
+}
+
+/// What is wrong with the package [package] a binary [row] names: not in
+/// the workspace, or one of its vendored components (see [_binaryProblems]).
+List<String> _packageProblems(
+  _BinaryRow row,
+  String package,
+  Map<String, Directory> index,
+) {
+  final problems = <String>[];
+  final root = index[package];
+  if (root == null) {
+    problems.add(
+      'tom_binaries/LICENSE: $package (${row.binaries}) is not a package '
+      'of this workspace, so what it vendors cannot be checked.',
+    );
+    return problems;
+  }
+  final notice = File(p.join(root.path, 'THIRD_PARTY.md'));
+  for (final c in _componentsOf(package, root)) {
+    final id = '$package/${c.folder}';
+    final line = _rowNaming(notice, c.folder);
+    if (line == null) {
+      problems.add(
+        '$id ships in ${row.binaries} but $package/THIRD_PARTY.md has no '
+        'row for it.',
+      );
+    }
+    if (c.licences.isEmpty) problems.add('$id carries no licence file.');
+    for (final file in c.licences) {
+      final text = file.readAsStringSync();
+      if (_admittedFamily(text) != null) continue;
+      if (tomClassifyLicence(text) == TomLicence.mpl2) {
+        final sourced =
+            File(p.join(root.path, c.folder, 'SOURCE.md')).existsSync() ||
+            (line?.contains(RegExp(r'https?://')) ?? false);
+        if (!sourced) {
+          problems.add(
+            '$id is MPL-2.0 but names no source location (a SOURCE.md '
+            'beside it or a URL in its THIRD_PARTY row; MPL-2.0 §3.2(a)).',
+          );
         }
-        problems.add(
-          '$id: ${p.basename(file.path)} is not a licence of the admitted '
-          'families (permissive, OFL-1.1, CC0-1.0, MPL-2.0 with its source).',
-        );
+        continue;
       }
+      problems.add(
+        '$id: ${p.basename(file.path)} is not a licence of the admitted '
+        'families (permissive, OFL-1.1, CC0-1.0, MPL-2.0 with its source).',
+      );
     }
   }
   return problems;
@@ -457,7 +477,8 @@ void main() {
 
   test('QIMN1-8: a binary row without a package, a package not in the '
       'workspace, an unlisted component, a GPL one and an MPL-2.0 one without '
-      'its source each fail by name', () {
+      'its source each fail by name; a native project and a row of several '
+      'packages are checked package by package', () {
     final scratch = tomWorkspaceZtmp().createTempSync('qim_none1_binaries_');
     addTearDown(() => scratch.deleteSync(recursive: true));
     void file(String path, String text) => (File(
@@ -487,23 +508,40 @@ void main() {
       'folder/tom_bad/THIRD_PARTY.md',
       '| a | third_party/gpl | GPL |\n| b | third_party/mpl | MPL-2.0 |\n',
     );
+    // A native project (a buildkit.yaml, no pubspec), found by its folder's
+    // name; its vendored component is checked like a Dart package's.
+    file('native/tom_native/buildkit.yaml', 'project_id: NATIVE\n');
+    file(
+      'native/tom_native/third_party/zlib/LICENSE',
+      "This software is provided 'as-is', without any express or implied "
+          'warranty. Permission is granted to anyone to use this software '
+          'for any purpose.',
+    );
+    file(
+      'native/tom_native/THIRD_PARTY.md',
+      '| z | third_party/zlib | Zlib |\n',
+    );
     final rows = <_BinaryRow>[
       (binaries: 'ok', package: 'tom_ok', source: 'x'),
       (binaries: 'bad', package: 'tom_bad', source: 'x'),
       (binaries: 'gone', package: 'tom_gone', source: 'x'),
       (binaries: 'nameless', package: '', source: 'x'),
       (binaries: 'script', package: '-', source: 'this repository'),
+      // Binaries built from several packages: each is looked up.
+      (binaries: 'together', package: 'tom_ok, tom_native', source: 'x'),
+      (binaries: 'half', package: 'tom_ok, tom_missing', source: 'x'),
     ];
     final index = _packageIndex(scratch);
-    expect(index.keys, unorderedEquals(['tom_ok', 'tom_bad']));
+    expect(index.keys, unorderedEquals(['tom_ok', 'tom_bad', 'tom_native']));
     final problems = _binaryProblems(rows, index);
-    expect(problems, hasLength(5), reason: problems.join('\n'));
+    expect(problems, hasLength(6), reason: problems.join('\n'));
     expect(problems, [
       contains('tom_bad/third_party/gpl: LICENSE is not a licence'),
       contains('tom_bad/third_party/mpl is MPL-2.0 but names no source'),
       contains('tom_bad/third_party/unlisted ships in bad but'),
       contains('tom_gone (gone) is not a package of this workspace'),
       contains('"nameless" names no package'),
+      contains('tom_missing (half) is not a package of this workspace'),
     ]);
   });
 }

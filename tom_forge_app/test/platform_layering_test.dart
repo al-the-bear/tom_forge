@@ -238,8 +238,8 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the PDFium engine the editor runs on (its one engine: no pdf.js, '
             'no webview)',
         'tom_file_session':
-            'the binary save rules (TomBinaryFileAccess, '
-            'TomFileSystemBinaryFiles)',
+            'the binary save rules and the storage hook (TomBinaryFileAccess, '
+            'TomDocumentStorage)',
         'tom_file_system':
             'the application\'s file system, for files without a local path',
       },
@@ -248,8 +248,8 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the view host every PDF view shares (TomPdfViewHost), never '
             'the PDFium engine',
         'tom_file_session':
-            'the binary save rules and the content server '
-            '(TomBinaryFileAccess, TomLocalContentServer)',
+            'the binary save rules, the storage hook and the content server '
+            '(TomBinaryFileAccess, TomDocumentStorage, TomLocalContentServer)',
         'tom_file_system':
             'the application\'s file system, for files without a local path',
       },
@@ -269,8 +269,10 @@ const Map<String, Map<String, String>> _adapterExtras =
             'the host interface the ZetaOffice route runs on '
             '(TomOfficeEditorHost), shared with the native route',
         'tom_file_session':
-            'the binary save rules the host hands the editor (TomBinaryFiles, '
-            'TomBinaryFileAccess)',
+            'the binary save rules the host hands the editor and the storage '
+            'hook (TomBinaryFiles, TomBinaryFileAccess, TomDocumentStorage)',
+        'tom_file_system':
+            'the application\'s file system, for files without a local path',
       },
     };
 
