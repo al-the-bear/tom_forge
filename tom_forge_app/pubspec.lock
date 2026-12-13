@@ -165,10 +165,10 @@ packages:
     dependency: transitive
     description:
       name: csv
-      sha256: "0a70422980f1f9b46e806ec502f4d331e12ea81cdd7f1259807e0a372cbdf1e5"
+      sha256: "6b1177c3cc6d7b2822cb81863384c2cd23137900ec0d27712ffde153372ab5e0"
       url: "https://pub.dev"
     source: hosted
-    version: "8.0.2"
+    version: "8.1.0"
   cupertino_icons:
     dependency: "direct main"
     description:
@@ -1137,10 +1137,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "0f3f211971f54b684db0548f5b2e47149b4cf2f0beb9f480adfda66681882dea"
+      sha256: "6d410996763fd03da06b544f98616d3dab8343d1a9b31553f10f763ed4ed9c22"
       url: "https://pub.dev"
     source: hosted
-    version: "2.59.0"
+    version: "2.61.2"
   tom_configuration_ui:
     dependency: transitive
     description:
