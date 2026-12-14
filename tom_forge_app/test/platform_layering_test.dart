@@ -372,12 +372,21 @@ List<_Dependency> _dependenciesOf(File pubspec) {
   return out;
 }
 
-/// Every top-level package of the two repositories, by name.
+/// Every top-level Forge package of the two repositories, by name. Webwork's
+/// libraries live in `tom_forge_modules` beside Forge's (the `tom_webwork_*`
+/// directories): they are Webwork's, not Forge's, and Webwork's own seam
+/// audit (`tom_webwork_core/tool/package_seams.dart`) governs them, the
+/// Webwork → Forge direction included.
 Map<String, _Package> _packages(List<Directory> roots) {
   final out = <String, _Package>{};
   for (final dir in [
     for (final root in roots) ...root.listSync().whereType<Directory>(),
   ]) {
+    if (dir.uri.pathSegments.where((s) => s.isNotEmpty).last.startsWith(
+      'tom_webwork_',
+    )) {
+      continue;
+    }
     final pubspec = File('${dir.path}/pubspec.yaml');
     if (!pubspec.existsSync()) continue;
     final name = RegExp(

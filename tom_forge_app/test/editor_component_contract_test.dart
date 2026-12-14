@@ -42,11 +42,17 @@ const Map<String, String> _documentEditors = <String, String>{
   'ForgeOfficeEditor': 'tom_forge_office_lok/test/undo_conformance_test.dart',
   'ForgeZetaOfficeEditor':
       'tom_forge_office_zetaoffice/test/undo_conformance_test.dart',
+  'ForgeWebworkSectionEditor':
+      'tom_webwork_forge/test/wonecmpc31_section_editor_conformance_test.dart',
 };
 
 /// Document editors whose conformance is another register entry's run,
 /// each with why that run is its own.
 const Map<String, String> _coveredBy = <String, String>{
+  'ForgeWebworkEditor':
+      'ForgeWebworkSectionEditor: it extends this class and adds only the '
+      'one section it renders; undo, redo, dirty and save are this '
+      'class\'s, on the document\'s one Webwork history.',
   'SpecDocumentEditor':
       'SpecFileEditor: it adds only the file load, getContent and '
       'replaceContent; history, dirty state and views are '
