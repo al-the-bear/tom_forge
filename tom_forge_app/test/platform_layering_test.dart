@@ -76,6 +76,10 @@ const Map<String, int> _layers = <String, int>{
   // The quest view (forgemods8): Webwork shows it too, so it takes no shell;
   // tom_forge_quests' ForgeQuestViewModule contributes it to Forge.
   'tom_forge_quest_view': 3,
+  // The preferences kept with shared_preferences (forgemods9): the store the
+  // panel shell gives the kit; outside the kit, so a kit-only application
+  // carries no preferences plugin.
+  'tom_forge_kit_preferences': 3,
   // Quick open and the command palette: the overlay a module contributes
   // (ForgeQuickOpenExtra), which the shell asks the registry for.
   'tom_forge_quick_open': 3,
