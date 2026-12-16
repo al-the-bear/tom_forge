@@ -125,7 +125,7 @@ void main() {
       );
     });
 
-    test('QIMN5-1b: a .txt file, a file of an unknown extension and one '
+    test('QIMN5-1-B: a .txt file, a file of an unknown extension and one '
         'without an extension open in the plain-text adapter '
         '(tom_forge_plain_text_editor), over a file session, in the suite and '
         'in the shell\'s own fallback', () async {
@@ -170,7 +170,7 @@ void main() {
     // keeps working after it opens (the YAML tree), which a test does not
     // wait out.
     test(
-      'QIMN5-2a: the website config stays the website module\'s editor',
+      'QIMN5-2-A: the website config stays the website module\'s editor',
       () async {
         final suite = await _suite();
         final config = await _open(suite, 'tom.website-editor.yaml');
@@ -180,7 +180,7 @@ void main() {
     );
 
     test(
-      'QIMN5-2b: an extension the user gave a default editor opens in it',
+      'QIMN5-2-B: an extension the user gave a default editor opens in it',
       () async {
         final suite = await _suite();
         suite.shell.setFileTypeDefault('.txt', 'md');
@@ -194,7 +194,7 @@ void main() {
       },
     );
 
-    test('QIMN5-2c: the file editors leave a Dart file to the shell\'s Dart '
+    test('QIMN5-2-C: the file editors leave a Dart file to the shell\'s Dart '
         'editor', () async {
       final suite = await _suite();
       // The rule itself: the module makes no editor for it, so the open falls

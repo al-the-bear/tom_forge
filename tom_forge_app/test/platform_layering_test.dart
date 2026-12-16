@@ -77,6 +77,11 @@ const Map<String, int> _layers = <String, int>{
   // (ForgeQuickOpenExtra), which the shell asks the registry for.
   'tom_forge_quick_open': 3,
   'tom_forge_command_palette': 3,
+  // The TomSpecs document editor without the shell (tom_specs_editor's and
+  // Webwork's): a component composed of layer-2 components — its tree,
+  // review and reading view over the MD Browser and the Dart editor with
+  // its analysis — so one layer above them; it takes no kit and no shell.
+  'tom_specs_document_editor': 3,
   // The configuration tiles: the sections of the components' configuration
   // descriptions drawn with the shared look, no layout; any application on
   // the kit takes them, the panel shell (layer 4) shows them (PL-12).

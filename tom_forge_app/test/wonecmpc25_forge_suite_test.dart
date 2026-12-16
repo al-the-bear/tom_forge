@@ -299,7 +299,7 @@ void main() {
     );
   });
 
-  test('FS-6b: the office kinds open in the office editors, with '
+  test('FS-6-B: the office kinds open in the office editors, with '
       'LibreOfficeKit the default and ZetaOffice under Open With, one module '
       'each; the file editors leave them alone, .csv stays theirs', () async {
     final shell = _shell();
