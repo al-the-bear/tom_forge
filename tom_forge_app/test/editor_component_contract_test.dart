@@ -66,6 +66,7 @@ const List<String> _editorComponents = <String>[
   'tom_dart_editor',
   'tom_flow_editor',
   'tom_specs_document_editor',
+  'tom_md_browser_editor',
 ];
 const Map<String, String> _componentExempt = <String, String>{
   'tom_flow_editor': 'the flow editor\'s placeholder (the package template)',
