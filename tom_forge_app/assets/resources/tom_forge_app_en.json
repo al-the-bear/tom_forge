@@ -1823,7 +1823,11 @@
     "views": {
       "questGroupText": {
         "label": "Quest"
-      },
+      }
+    }
+  },
+  "tom_forge_quest_view": {
+    "views": {
       "questView": {
         "title": "Quest: ${quest}"
       }

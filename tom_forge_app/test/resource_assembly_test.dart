@@ -43,6 +43,7 @@ const _migrated = {
     'tom_forge_outline_view',
     'tom_forge_revision_view',
     'tom_forge_quests',
+    'tom_forge_quest_view',
     'tom_forge_agentic',
     'tom_website_editor',
     'tom_website_editor_core',

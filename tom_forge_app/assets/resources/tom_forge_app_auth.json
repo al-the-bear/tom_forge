@@ -707,6 +707,17 @@
       "views": {
         "questView": {}
       },
+      "areas": {
+        "tomTab": {},
+        "tomWorkspaceTab": {},
+        "chatTab": {},
+        "workspaceTab": {}
+      }
+    },
+    "tom_forge_quest_view": {
+      "views": {
+        "questView": {}
+      },
       "questLog": {
         "mdTrailTab": {},
         "trailTab": {},
@@ -725,12 +736,6 @@
         "sessionSelect": {},
         "variantSelect": {},
         "openFileButton": {}
-      },
-      "areas": {
-        "tomTab": {},
-        "tomWorkspaceTab": {},
-        "chatTab": {},
-        "workspaceTab": {}
       }
     },
     "tom_forge_pdf_pdfium": {

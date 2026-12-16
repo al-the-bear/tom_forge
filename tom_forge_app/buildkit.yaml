@@ -78,6 +78,10 @@ tom-resources:
     # the quests module is made there.
     - scope: tom_forge_quests
       package: tom_forge_quests
+    # The quest view (forgemods8), under its package's name beside the quests
+    # package: ForgeQuestViewModule makes the view there.
+    - scope: tom_forge_quest_view
+      package: tom_forge_quest_view
     # The PDF and office adapters (tom_forge forgeintl18), each under its
     # package's name: the modules, their editors, the LibreOffice host and
     # installer are made there.

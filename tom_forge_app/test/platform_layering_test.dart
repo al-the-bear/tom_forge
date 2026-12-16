@@ -73,6 +73,9 @@ const Map<String, int> _layers = <String, int>{
   'tom_forge_outline_view': 3,
   'tom_forge_output_view': 3,
   'tom_forge_revision_view': 3,
+  // The quest view (forgemods8): Webwork shows it too, so it takes no shell;
+  // tom_forge_quests' ForgeQuestViewModule contributes it to Forge.
+  'tom_forge_quest_view': 3,
   // Quick open and the command palette: the overlay a module contributes
   // (ForgeQuickOpenExtra), which the shell asks the registry for.
   'tom_forge_quick_open': 3,
@@ -188,6 +191,7 @@ const Set<String> _views = <String>{
   'tom_forge_outline_view',
   'tom_forge_output_view',
   'tom_forge_revision_view',
+  'tom_forge_quest_view',
   'tom_forge_quick_open',
   'tom_forge_command_palette',
 };
@@ -224,6 +228,18 @@ const Map<String, Map<String, String>> _viewExtras =
         'tom_basics':
             'the .gitignore matching of the filter\'s gitignored rule '
             '(TomGitignore), pure Dart',
+      },
+      'tom_forge_quest_view': {
+        'tom_file_system':
+            'the quest\'s files it reads and watches (TomFileSystem), which '
+            'the kit does not re-export',
+        'path': 'the quest folder, its history/ pair and the trail bucket',
+        'tom_file_editors':
+            'the Markdown of its tabs: MD Trail rendered, the others '
+            'highlighted (a tom_modules package, layer 1 of the framework)',
+        'tom_todo_ui':
+            'the Todos tab, the aggregate over the quest\'s todo files (a '
+            'tom_modules package, layer 1 of the framework)',
       },
       'tom_forge_quick_open': {
         'tom_file_system':
@@ -722,6 +738,8 @@ void main() {
         'flutter_lints',
         // The bare kit's tests run over an in-memory file system.
         'tom_file_system',
+        // The workspace ztmp folder of a test on disk (tomWorkspaceZtmp).
+        'tom_test_support',
         'tom_forge_core',
       };
       final offenders = <String>[];
