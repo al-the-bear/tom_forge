@@ -110,7 +110,7 @@ void main() {
         ForgeDartSummariesByHost.of(shell.layout).sdkSummary,
         ForgeDartSummaryAssets.root.sdkSummary,
       );
-      final assets = ForgeDartSummaryAssets.ofPackage('tom_forge_app');
+      final assets = ForgeDartSummaryAssets.ofPackage('tom_forge_suite');
       ForgeDartSummariesByHost.set(shell.layout, assets);
       expect(ForgeDartSummariesByHost.of(shell.layout), same(assets));
       shell.dispose();

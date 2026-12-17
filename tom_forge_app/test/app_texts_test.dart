@@ -4,8 +4,7 @@
 // made in that scope names its actions in the file's words.
 import 'package:flutter/widgets.dart' show GlobalKey, NavigatorState;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tom_forge_app/src/forge_app_module.dart';
-import 'package:tom_forge_app/src/forge_suite.dart' show forgeAppScope;
+import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_shell/tom_forge_shell.dart' show DefaultShellApi;
 import 'package:tom_resource_testing/tom_resource_testing.dart'
@@ -58,9 +57,12 @@ void main() {
     expect(actions['file.save']!.label, 'Save');
     expect(actions['tools.formatDocument']!.label, 'Format Active Document');
     expect(actions['editor.deleteLine']!.label, 'Delete Line');
-    withAuthGrades({'tom_forge_app.actions.saveAction': TomAuthState.read}, () {
-      expect(forgeActionAuth(actions['file.save']!), TomAuthState.read);
-      expect(forgeActionAuth(actions['edit.undo']!), TomAuthState.full);
-    });
+    withAuthGrades(
+      {'tom_forge_suite.actions.saveAction': TomAuthState.read},
+      () {
+        expect(forgeActionAuth(actions['file.save']!), TomAuthState.read);
+        expect(forgeActionAuth(actions['edit.undo']!), TomAuthState.full);
+      },
+    );
   });
 }

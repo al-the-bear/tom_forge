@@ -10,7 +10,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_editors_shared/tom_editors_shared.dart'
     show StandardEditingActions;
-import 'package:tom_forge_app/src/forge_app_module.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_shell/tom_forge_shell.dart'
     show DefaultModuleRegistry, DefaultShellApi;

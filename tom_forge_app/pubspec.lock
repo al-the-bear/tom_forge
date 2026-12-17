@@ -161,6 +161,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.8"
+  cryptography:
+    dependency: transitive
+    description:
+      name: cryptography
+      sha256: "3eda3029d34ec9095a27a198ac9785630fe525c0eb6a49f3d575272f8e792ef0"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.9.0"
   csv:
     dependency: transitive
     description:
@@ -194,7 +202,7 @@ packages:
     source: hosted
     version: "3.4.1"
   dart_style:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: dart_style
       sha256: a0e4f65339b31eb6a9e6a12e14b4682a48d46fbc54a82f4a702396fbdbac63a7
@@ -1166,10 +1174,10 @@ packages:
     dependency: transitive
     description:
       name: tom_crypto
-      sha256: ad1fcab2b24fc70d66ee0353a2ed598ff17efc15b01f11bebc645db8c5404905
+      sha256: "287eb2cac81aa9f48b9e8ccf778cdefd451146ba00af716f2cdfb2b3cdf7dc46"
       url: "https://pub.dev"
     source: hosted
-    version: "1.10.0"
+    version: "1.12.0"
   tom_dart_analysis:
     dependency: transitive
     description:
@@ -1432,7 +1440,7 @@ packages:
     source: path
     version: "0.1.0"
   tom_forge_shared_ui:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "../../tom_ai/modules_forge/tom_forge_shared_ui"
       relative: true
@@ -1442,6 +1450,13 @@ packages:
     dependency: "direct main"
     description:
       path: "../../tom_ai/modules_forge/tom_forge_shell"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_forge_suite:
+    dependency: "direct main"
+    description:
+      path: "../../tom_ai/modules_forge/tom_forge_suite"
       relative: true
     source: path
     version: "0.1.0"

@@ -24,9 +24,9 @@ import 'package:path/path.dart' as p;
 /// `lib/resources/<name>_en.json` and `_auth.json`, and
 /// `test/i18n_coverage_test.dart` and `test/auth_coverage_test.dart`.
 const _migrated = {
-  'tom_forge': ['tom_forge_app'],
   'tom_forge_modules': [
     'tom_forge_shell',
+    'tom_forge_suite',
     'tom_forge_single_window_example',
     'tom_forge_terminal',
     'tom_terminal_view',
@@ -58,6 +58,8 @@ const _migrated = {
 /// The group's packages without texts of their own (tom_forge_i18n.md,
 /// "Packages without texts yet"): no resource file, no coverage test.
 const _withoutTexts = {
+  // The application starts the suite, whose texts are tom_forge_suite's.
+  'tom_forge': ['tom_forge_app'],
   'tom_forge_modules': [
     'tom_flow_editor',
     'tom_forge_code_editors',

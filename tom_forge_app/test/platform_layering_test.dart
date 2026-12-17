@@ -123,6 +123,10 @@ const Map<String, int> _layers = <String, int>{
   'tom_forge_office_zetaoffice_testing': 9,
   'tom_forge_pdf_pdfium_testing': 9,
   'tom_forge_pdf_pdfjs_testing': 9,
+  // 9 The suite (forgesuite1): Tom Forge with all of its functionality as a
+  // library, composing the modules (layer 8) and the shell; the application
+  // (layer 10) and Webforge start from it.
+  'tom_forge_suite': 9,
   // 10 Apps: Tom Forge, and the two examples of a lighter build — a
   // single-window YAML tool on the kit and the shared look, without the
   // panel shell, and the light panel shell with the file explorer and the

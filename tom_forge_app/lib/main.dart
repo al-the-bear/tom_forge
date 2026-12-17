@@ -17,7 +17,7 @@ import 'package:tom_office_zetaoffice/tom_office_zetaoffice.dart'
     show kZetaOfficeDebug;
 import 'package:tom_pdf_editor/tom_pdf_editor.dart' show kPdfEditorDebug;
 
-import 'forge_suite.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 
 /// Tom Forge: the welcome page, or the folder and files the command line
 /// names ([ForgeLaunch]).

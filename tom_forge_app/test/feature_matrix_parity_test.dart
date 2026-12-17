@@ -10,7 +10,7 @@ import 'package:tom_forge_shell/tom_forge_shell.dart'
         TomForgeShellModule;
 import 'package:tom_forge_ui_testing/tom_forge_ui_testing.dart';
 
-import 'package:tom_forge_app/src/forge_app_module.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 
 /// Section 29 Row 12: Staging-to-production parity tests.
 ///

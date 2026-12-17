@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_editors_shared/tom_editors_shared.dart'
     show StandardEditingActions, forgeTypingPause;
-import 'package:tom_forge_app/forge_suite.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_md_editor/tom_forge_md_editor.dart'
     show ForgeMarkdownFileEditor;

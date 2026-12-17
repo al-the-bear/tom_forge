@@ -29,11 +29,11 @@ natures: [tom-forge, tom-flutter]
 tom-resources:
   languages: [en]
   mounts:
-    # The application's own texts (its module's actions, status bar,
-    # output channels and the tom_forge application's tabs), under its
-    # package's name: the application module is made there.
-    - scope: tom_forge_app
-      package: tom_forge_app
+    # Tom Forge's own texts (the app module's actions, status bar, output
+    # channels and the tom_forge application's tabs), from the suite library
+    # under its package's name: the application module is made there.
+    - scope: tom_forge_suite
+      package: tom_forge_suite
     # The panel shell: its chrome, menus, dialogs and action titles.
     - scope: shell
       package: tom_forge_shell

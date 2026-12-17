@@ -16,8 +16,7 @@ import 'package:tom_forge_problems_view/tom_forge_problems_view.dart';
 import 'package:tom_forge_revision_view/tom_forge_revision_view.dart';
 import 'package:tom_forge_search_view/tom_forge_search_view.dart';
 
-import 'package:tom_forge_app/src/app.dart';
-import 'package:tom_forge_app/src/forge_app_module.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 import 'support/workspace_seed.dart';
 
 /// Phase E: Promotion to tom_forge_app

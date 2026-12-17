@@ -11,14 +11,17 @@ dependencies:
     path: ../../tom_ai/basics/tom_file_system
   flutter:
     sdk: flutter
-  # What Tom Forge composes: the kit, the shared look, the panel shell (its
-  # shells, scaffold, applications and the built-in views of the app module)
-  # and the shell parts it hands every shell (the terminal, the code editor
-  # adapters, the platform keychain, the desktop host).
+  # The packages the suite composes that this application names itself: in
+  # its tests, its `main` (the debug trail switches) and the mounts of its
+  # buildkit.yaml (each mounted package resolved here).
+  # Tom Forge with all of its functionality, the library this application
+  # starts (ForgeSuiteLauncher, composeForgeSuite, the app module, the launch
+  # arguments, the Dart editor's summaries); its texts are mounted under
+  # tom_forge_suite (buildkit.yaml).
+  tom_forge_suite:
+    path: ../../tom_ai/modules_forge/tom_forge_suite
   tom_forge_kit:
     path: ../../tom_ai/modules_forge/tom_forge_kit
-  tom_forge_shared_ui:
-    path: ../../tom_ai/modules_forge/tom_forge_shared_ui
   tom_forge_shell:
     path: ../../tom_ai/modules_forge/tom_forge_shell
   # The views, packages of their own on the kit, registered as modules and
@@ -104,7 +107,6 @@ dependencies:
   # sets.
   tom_pdf_editor:
     path: ../../tom_ai/modules/tom_pdf_editor
-  dart_style: ^3.1.2
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
@@ -135,15 +137,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # The Dart editor's summary pair, built by tom_dart_editor_bundler in
-  # tom_dart_editor_test and copied here (asset directory entries are not
-  # recursive, so the scope's folder is listed).
+  # The Dart editor's summary pair is tom_forge_suite's asset
+  # (forgeSuiteDartSummaries), shipped under its package prefix.
   assets:
     # The assembled text resources and authorization file
     # (buildkit :tom-resources, from the mounts in buildkit.yaml).
     - assets/resources/
-    - assets/summaries/
-    - assets/summaries/dart-editor/
   #   - family: Schyler
   #     fonts:
   #       - asset: fonts/Schyler-Regular.ttf

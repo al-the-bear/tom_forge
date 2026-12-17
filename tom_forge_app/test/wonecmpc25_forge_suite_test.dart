@@ -17,7 +17,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tom_forge_app/forge_suite.dart';
+import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_shell/tom_forge_shell.dart'
     show
@@ -224,45 +224,49 @@ void main() {
     ]);
   });
 
-  test(
-    'FS-4: the suite carries the navigator its extensions route dialogs '
-    'through, and points the Dart editor at the summaries it was given',
-    () async {
-      final shell = _shell();
-      addTearDown(shell.dispose);
-      final navigatorKey = GlobalKey<NavigatorState>();
-      final suite = await composeForgeSuite(
-        shell: shell,
-        workspaceRoot: '/',
-        navigatorKey: navigatorKey,
-        dartSummaryAssets: forgeSuiteDartSummaries,
-        restoreApplications: false,
-      );
-      expect(suite.navigatorKey, same(navigatorKey));
-      final assets = ForgeDartSummariesByHost.of(shell.layout);
-      expect(
-        assets.sdkSummary,
-        'packages/tom_forge_app/assets/summaries/sdk_summary.sum',
-      );
-      expect(
-        assets.packageSummary,
-        'packages/tom_forge_app/assets/summaries/dart-editor/packages.sum',
-      );
+  test('FS-4: the suite carries the navigator its extensions route dialogs '
+      'through, and points the Dart editor at the summaries it carries, or at '
+      'the pair it was given', () async {
+    final shell = _shell();
+    addTearDown(shell.dispose);
+    final navigatorKey = GlobalKey<NavigatorState>();
+    final suite = await composeForgeSuite(
+      shell: shell,
+      workspaceRoot: '/',
+      navigatorKey: navigatorKey,
+      restoreApplications: false,
+    );
+    expect(suite.navigatorKey, same(navigatorKey));
+    final assets = ForgeDartSummariesByHost.of(shell.layout);
+    expect(assets, same(forgeSuiteDartSummaries), reason: 'the default');
+    expect(
+      assets.sdkSummary,
+      'packages/tom_forge_suite/assets/summaries/sdk_summary.sum',
+    );
+    expect(
+      assets.packageSummary,
+      'packages/tom_forge_suite/assets/summaries/dart-editor/packages.sum',
+    );
+    final named = ForgeDartSummaryAssets.ofPackage('tom_forge_suite');
+    expect(
+      (assets.sdkSummary, assets.packageSummary),
+      (named.sdkSummary, named.packageSummary),
+    );
 
-      final own = _shell();
-      addTearDown(own.dispose);
-      await composeForgeSuite(
-        shell: own,
-        workspaceRoot: '/',
-        restoreApplications: false,
-      );
-      expect(
-        ForgeDartSummariesByHost.of(own.layout),
-        same(ForgeDartSummaryAssets.root),
-        reason: 'Tom Forge\'s own app reads the summaries it carries',
-      );
-    },
-  );
+    final own = _shell();
+    addTearDown(own.dispose);
+    await composeForgeSuite(
+      shell: own,
+      workspaceRoot: '/',
+      dartSummaryAssets: ForgeDartSummaryAssets.root,
+      restoreApplications: false,
+    );
+    expect(
+      ForgeDartSummariesByHost.of(own.layout),
+      same(ForgeDartSummaryAssets.root),
+      reason: 'an app that carries a pair of its own passes it',
+    );
+  });
 
   test('FS-6: a PDF opens in the PDF editors, with PDFium the default and '
       'pdf.js under Open With, one module each; the file editors leave it '
