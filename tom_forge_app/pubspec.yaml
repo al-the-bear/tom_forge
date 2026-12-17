@@ -110,6 +110,8 @@ dependencies:
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
+  # The shipped-summary check (test/shipped_summary_stamps_test.dart).
+  tom_analyzer_shared: ^0.16.0
   flutter_test:
     sdk: flutter
   # The preferences' mock store (forge_launch_test FL-2).
