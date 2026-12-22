@@ -8,7 +8,8 @@
 // differs: the assembled files hold every id the composed packages use.
 //
 // RA-2 … RA-4 hold the group together: every package the group migrated
-// has its resource file, its authorization file and both coverage tests
+// has its resource file, its authorization file and both coverage tests (and
+// RA-2b the kit's libraries, migrated in the Webwork rework)
 // (each package's suite runs them); a package without texts is one
 // tom_forge_i18n.md records; no migrated package passes a `ForgeText`
 // fallback, and the packages of the Webwork rework that still do are the
@@ -55,6 +56,20 @@ const _migrated = {
   ],
 };
 
+/// The kit's libraries, migrated in the Webwork rework (webwork
+/// 05d_woneb4; tom_forge_i18n.md, "Touched by Webwork"): each has
+/// `lib/resources/<name>_en.json` and both coverage tests, and an
+/// `_auth.json` where it draws interactive elements (true below). They are
+/// widget libraries and a pure-Dart core whose texts are read at the root
+/// under their package names (the workspace guideline i18n.md section 4.5).
+const _kitLibraries = {
+  'tom_forge_core': false,
+  'tom_forge_kit': false,
+  'tom_forge_shared_ui': true,
+  'tom_editors_shared': false,
+  'tom_configuration_ui': false,
+};
+
 /// The group's packages without texts of their own (tom_forge_i18n.md,
 /// "Packages without texts yet"): no resource file, no coverage test.
 const _withoutTexts = {
@@ -70,12 +85,7 @@ const _withoutTexts = {
 
 /// The packages of the Webwork rework that still pass a `ForgeText`
 /// fallback (tom_forge_i18n.md, "Touched by Webwork").
-const _fallbackHolders = {
-  'tom_forge_core',
-  'tom_forge_kit',
-  'tom_configuration_ui',
-  'tom_specs_editor',
-};
+const _fallbackHolders = {'tom_specs_editor'};
 
 /// `ForgeText('key', 'English')`: the constructor with a fallback
 /// (`ForgeText.id` and `ForgeText.literal` are named constructors).
@@ -147,6 +157,29 @@ void main() {
     expect(missing, isEmpty);
   }, skip: skip);
 
+  test("RA-2b: the kit's libraries have their resource files and coverage "
+      'tests', () {
+    final missing = <String>[];
+    final unexpected = <String>[];
+    for (final MapEntry(key: name, value: draws) in _kitLibraries.entries) {
+      final dir = p.join(roots!['tom_forge_modules']!, name);
+      for (final file in [
+        'lib/resources/${name}_en.json',
+        'test/i18n_coverage_test.dart',
+        'test/auth_coverage_test.dart',
+        if (draws) 'lib/resources/${name}_auth.json',
+      ]) {
+        if (!File(p.join(dir, file)).existsSync()) missing.add('$name/$file');
+      }
+      if (!draws &&
+          File(p.join(dir, 'lib/resources/${name}_auth.json')).existsSync()) {
+        unexpected.add('$name: it declares elements now; mark it true');
+      }
+    }
+    expect(missing, isEmpty);
+    expect(unexpected, isEmpty);
+  }, skip: skip);
+
   test('RA-3: a package without texts has no resource file', () {
     final found = <String>[];
     for (final MapEntry(key: repo, value: packages) in _withoutTexts.entries) {
@@ -168,6 +201,11 @@ void main() {
       for (final name in packages) {
         passing.addAll(_fallbackLines(p.join(roots![repo]!, name)));
       }
+    }
+    for (final name in _kitLibraries.keys) {
+      passing.addAll(
+        _fallbackLines(p.join(roots!['tom_forge_modules']!, name)),
+      );
     }
     expect(
       passing,
