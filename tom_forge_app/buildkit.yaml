@@ -84,6 +84,13 @@ tom-resources:
     # shown (TomFileEditorTexts.inPackageScope, webwork 05d_woneb11).
     - scope: tom_file_editors
       package: tom_file_editors
+    # The widget libraries the editors and views embed (the search box, the
+    # file frame), each under its package's name at the root, where they
+    # read their words (webwork 05d_woneb14).
+    - scope: tom_ui_controls
+      package: tom_ui_controls
+    - scope: tom_file_session_ui
+      package: tom_file_session_ui
     # tom_todo_ui's todo-file editor, which the file editors module shows,
     # under its package's name (webwork 05d_woneb11).
     - scope: tom_todo_ui
