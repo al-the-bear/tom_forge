@@ -1573,7 +1573,7 @@ packages:
       path: "../../tom_ai/modules/tom_office_editor"
       relative: true
     source: path
-    version: "0.8.0"
+    version: "0.9.0"
   tom_office_protocol:
     dependency: transitive
     description:
@@ -1587,28 +1587,28 @@ packages:
       path: "../../tom_ai/modules/tom_office_zetaoffice"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "0.4.0"
   tom_pdf_editor:
     dependency: "direct main"
     description:
       path: "../../tom_ai/modules/tom_pdf_editor"
       relative: true
     source: path
-    version: "0.2.0"
+    version: "0.3.0"
   tom_pdf_pdfium:
     dependency: transitive
     description:
       path: "../../tom_ai/modules/tom_pdf_pdfium"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "0.4.0"
   tom_pdf_pdfjs:
     dependency: transitive
     description:
       path: "../../tom_ai/modules/tom_pdf_pdfjs"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "0.2.0"
   tom_query:
     dependency: transitive
     description:
@@ -1681,14 +1681,14 @@ packages:
       path: "../../tom_ai/basics/tom_tool_installer"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "0.2.0"
   tom_tool_installer_ui:
     dependency: transitive
     description:
       path: "../../tom_ai/modules/tom_tool_installer_ui"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "0.2.0"
   tom_ui_controls:
     dependency: transitive
     description:
