@@ -7,6 +7,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tom_editors_shared/tom_editors_shared.dart'
     show StandardEditingActions, forgeTypingPause;
 import 'package:tom_forge_suite/forge_suite.dart';
@@ -108,6 +109,11 @@ _threeEdited(WidgetTester tester) async {
 }
 
 void main() {
+  // The shell reads its preferences through the shared_preferences plugin,
+  // which a widget test has not: without these values its first read fails
+  // (a failure that surfaced as the test's own on Windows).
+  setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
+
   testWidgets('WF-1: with three kinds of documents edited, the shell\'s Undo '
       'undoes the active document only; activating another undoes that '
       'one', (tester) async {
