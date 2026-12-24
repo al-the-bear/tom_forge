@@ -7,8 +7,7 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
-  tom_file_system:
-    path: ../../tom_ai/basics/tom_file_system
+  tom_file_system: ^0.2.1
   flutter:
     sdk: flutter
   # The test IDE composes the panel shell with its parts: the kit, the shared

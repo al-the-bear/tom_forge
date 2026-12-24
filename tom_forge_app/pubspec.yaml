@@ -7,8 +7,7 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
-  tom_file_system:
-    path: ../../tom_ai/basics/tom_file_system
+  tom_file_system: ^0.2.1
   flutter:
     sdk: flutter
   # The packages the suite composes that this application names itself: in
@@ -131,11 +130,9 @@ dev_dependencies:
   # Joining the paths the licence audit test reads and writes.
   path: ^1.9.0
   # The licence audit of the packages this app resolves (licence_audit.dart).
-  tom_test_support:
-    path: ../../tom_ai/basics/tom_test_support
+  tom_test_support: ^0.10.0
   # The application's text and authorization coverage tests.
-  tom_resource_testing:
-    path: ../../tom_ai/core/tom_resource_testing
+  tom_resource_testing: ^0.8.2
 
 flutter:
   uses-material-design: true
