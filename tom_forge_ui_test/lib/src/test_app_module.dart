@@ -164,6 +164,8 @@ class TestAppModule extends ForgeModule {
         selection: _shell.systemState as DefaultSystemState,
         fileDecorationManager:
             _shell.fileDecorations as DefaultFileDecorationManager,
+        // Read under the scope buildkit.yaml mounts the package's texts at.
+        textScope: forgeInScope('explorer', ForgeTextScope.new),
       ),
       ForgeOutlineView(
         outlineManager: _shell.outline as DefaultOutlineManager,

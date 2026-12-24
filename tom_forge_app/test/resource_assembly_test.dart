@@ -42,6 +42,7 @@ const _migrated = {
     'tom_forge_command_palette',
     'tom_forge_search_view',
     'tom_forge_outline_view',
+    'tom_forge_file_explorer',
     'tom_forge_problems_view',
     'tom_forge_output_view',
     'tom_forge_revision_view',
