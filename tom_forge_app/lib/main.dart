@@ -18,6 +18,8 @@ import 'package:tom_office_zetaoffice/tom_office_zetaoffice.dart'
 import 'package:tom_pdf_editor/tom_pdf_editor.dart' show kPdfEditorDebug;
 
 import 'package:tom_forge_suite/forge_suite.dart';
+import 'package:tom_core_kernel_base/tom_core_kernel_base.dart'
+    show tomSetReaderTimeZone;
 
 /// Tom Forge: the welcome page, or the folder and files the command line
 /// names ([ForgeLaunch]).
@@ -25,6 +27,8 @@ Future<void> main(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
   // The texts every component reads when it is constructed.
   await forgeInstallTextResources(forgeAppTextResources);
+  // The reader's zone: a time a text formats reads in the device's zone.
+  await tomSetReaderTimeZone();
   // The grades every component presents: the packages' defaults (Tom Forge
   // ships no policy, a single-user desktop tool).
   await forgeInstallAuthorization(forgeAppAuthorization);

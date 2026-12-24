@@ -24,6 +24,8 @@ import 'package:tom_forge_yaml_editor/tom_forge_yaml_editor.dart';
 import 'package:tom_forge_platform_secrets/tom_forge_platform_secrets.dart';
 import 'package:tom_forge_desktop_host/tom_forge_desktop_host.dart';
 import 'package:tom_file_system/io.dart';
+import 'package:tom_core_kernel_base/tom_core_kernel_base.dart'
+    show tomSetReaderTimeZone;
 
 import 'src/app.dart';
 import 'src/test_app_module.dart';
@@ -50,6 +52,8 @@ Future<void> main(List<String> args) async {
   // The texts every component reads when it is constructed (buildkit
   // :tom-resources, from the mounts in buildkit.yaml).
   await forgeInstallTextResources('assets/resources/tom_forge_ui_test_en.json');
+  // The reader's zone: a time a text formats reads in the device's zone.
+  await tomSetReaderTimeZone();
   // CLI bypass: pass workspace path as first argument to skip welcome dialog.
   final initialWorkspacePath =
       args.isNotEmpty && Directory(args.first).existsSync() ? args.first : null;

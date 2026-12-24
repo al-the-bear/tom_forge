@@ -7,6 +7,8 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
+  # The reader's time zone (tomSetReaderTimeZone) the app sets at start.
+  tom_core_kernel_base: ^1.5.1
   tom_file_system: ^0.2.1
   flutter:
     sdk: flutter
