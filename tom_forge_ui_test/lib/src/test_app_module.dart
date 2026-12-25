@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tom_forge_core/tom_forge_core.dart' show DefaultNotificationManager, ForgeDiagnostic, ForgeDiagnosticCollection, ForgeErrorCodes, ForgeOutputChannel, ForgePanelLocation, ForgeRetryPolicy, ForgeSeverity, ForgeTextPosition, ForgeTextRange;
 import 'package:tom_editors_shared/tom_editors_shared.dart'
@@ -24,9 +24,9 @@ import 'package:tom_forge_search_view/tom_forge_search_view.dart';
 /// Test IDE module providing views, actions, shortcuts, and status bar items.
 class TestAppModule extends ForgeModule {
   TestAppModule({
-    required Uri workspaceRootUri,
+    required this._workspaceRootUri,
     this.enableSampleDiagnostics = false,
-  }) : _workspaceRootUri = workspaceRootUri;
+  });
 
   final Uri _workspaceRootUri;
   final bool enableSampleDiagnostics;

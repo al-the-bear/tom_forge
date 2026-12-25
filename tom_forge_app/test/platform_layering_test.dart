@@ -574,6 +574,10 @@ void main() {
       expect(shared, isNotNull);
       const allowed = {
         'flutter',
+        // Flutter's Material and Cupertino libraries, packages of their own
+        // since Flutter 3.50.
+        'material_ui',
+        'cupertino_ui',
         'tom_ui_support',
         'tom_forge_core',
         'tom_forge_kit',
@@ -617,6 +621,10 @@ void main() {
       const adapters = _editorAdapters;
       const shared = {
         'flutter',
+        // Flutter's Material and Cupertino libraries, packages of their own
+        // since Flutter 3.50.
+        'material_ui',
+        'cupertino_ui',
         'tom_forge_kit',
         'tom_forge_shared_ui',
         'tom_forge_core',
@@ -733,6 +741,10 @@ void main() {
       // the module registry; neither the kit nor the shell names it.
       const shared = {
         'flutter',
+        // Flutter's Material and Cupertino libraries, packages of their own
+        // since Flutter 3.50.
+        'material_ui',
+        'cupertino_ui',
         'tom_forge_kit',
         'tom_forge_shared_ui',
         'tom_forge_core',
@@ -812,6 +824,10 @@ void main() {
       expect(tiles, isNotNull);
       const shared = {
         'flutter',
+        // Flutter's Material and Cupertino libraries, packages of their own
+        // since Flutter 3.50.
+        'material_ui',
+        'cupertino_ui',
         'tom_forge_kit',
         'tom_forge_shared_ui',
         'tom_forge_core',
