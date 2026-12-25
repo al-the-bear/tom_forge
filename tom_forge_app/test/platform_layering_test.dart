@@ -95,6 +95,10 @@ const Map<String, int> _layers = <String, int>{
   'tom_configuration_ui': 3,
   // 4 Shell core.
   'tom_forge_shell': 4,
+  // 4 The area layout: the kit's second layout beside the panel shell — areas
+  // switched from an action bar, each with its panels — on the kit and the
+  // shared look, never on the shell (Webwork's frame runs on it).
+  'tom_area_layout': 4,
   // 5 Shell parts: what plugs into the core (ForgeShellComponents). The
   // terminal is the adapter of tom_terminal_view against the kit.
   'tom_forge_terminal': 5,
