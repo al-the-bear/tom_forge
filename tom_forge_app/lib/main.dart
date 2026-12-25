@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart'
     show forgeInstallAuthorization, forgeInstallTextResources;
 import 'package:tom_forge_office_lok/tom_forge_office_lok.dart'

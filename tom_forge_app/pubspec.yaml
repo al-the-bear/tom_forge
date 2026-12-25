@@ -4,7 +4,8 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   # The reader's time zone (tomSetReaderTimeZone) the app sets at start.
@@ -12,6 +13,7 @@ dependencies:
   tom_file_system: ^0.2.1
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
   # The packages the suite composes that this application names itself: in
   # its tests, its `main` (the debug trail switches) and the mounts of its
   # buildkit.yaml (each mounted package resolved here).
