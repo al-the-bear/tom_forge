@@ -6,7 +6,7 @@
 /// tom_forge application leaves out the tabs of the modules it lacks.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';

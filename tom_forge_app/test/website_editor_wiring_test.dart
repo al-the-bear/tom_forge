@@ -7,7 +7,7 @@
 //   2. Activation in a workspace WITHOUT a tom.website-editor.yaml does not
 //      throw — activate() runs load() unawaited, so a missing/unreadable config
 //      must settle into an error issue, never an unhandled zone error.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_shell/tom_forge_shell.dart'

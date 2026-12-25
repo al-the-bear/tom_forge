@@ -2,7 +2,7 @@
 // adapters, each a package of its own on the kit (forgerestruct5): the shell
 // takes their editor types (ForgeKitEditorType) through its components, and
 // each editor reaches the shell through the kit API its module hands it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_file_system/tom_file_system.dart';
 import 'package:tom_forge_dart_editor/tom_forge_dart_editor.dart';
