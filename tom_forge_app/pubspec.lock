@@ -1192,7 +1192,7 @@ packages:
       path: "../../tom_ai/modules_forge/tom_configuration_ui"
       relative: true
     source: path
-    version: "0.4.0"
+    version: "0.5.0"
   tom_core_kernel:
     dependency: transitive
     description:
@@ -1319,7 +1319,7 @@ packages:
       path: "../../tom_ai/modules_forge/tom_forge_core"
       relative: true
     source: path
-    version: "3.1.0"
+    version: "3.3.0"
   tom_forge_dart_editor:
     dependency: "direct main"
     description:
@@ -1410,7 +1410,7 @@ packages:
       path: "../../tom_ai/modules_forge/tom_forge_output_view"
       relative: true
     source: path
-    version: "0.2.0"
+    version: "0.3.0"
   tom_forge_pdf_pdfium:
     dependency: "direct main"
     description:
