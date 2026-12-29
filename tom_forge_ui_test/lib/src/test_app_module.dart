@@ -126,7 +126,7 @@ class TestAppModule extends ForgeModule {
   List<ForgeShortcutMenu> get shortcutMenus {
     final byId = {for (final a in _actions) a.id: a};
     return [
-      // Explorer shortcut menu (concept §11.4).
+      // Explorer shortcut menu.
       ForgeShortcutMenu(
         triggerKey: LogicalKeyboardKey.keyE,
         label: 'Explorer',

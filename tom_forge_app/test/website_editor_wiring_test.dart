@@ -74,7 +74,7 @@ void main() {
     });
   });
 
-  // §6 self-registration: the website module contributes its config editor
+  // Self-registration: the website module contributes its config editor
   // through the standard `editors` getter, so opening files routes via
   // `ForgeEditor.canHandle` — the config file to the WebsiteConfigEditor, every
   // other YAML/Markdown file (incl. content files) to the standard editors. No
