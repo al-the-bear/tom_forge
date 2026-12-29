@@ -1601,7 +1601,7 @@ packages:
       path: "../../tom_ai/modules/tom_office_editor"
       relative: true
     source: path
-    version: "0.10.0"
+    version: "0.11.0"
   tom_office_protocol:
     dependency: transitive
     description:
@@ -1667,7 +1667,7 @@ packages:
       path: "../../tom_ai/ai_build/tom_som_dart_runtime"
       relative: true
     source: path
-    version: "1.37.1"
+    version: "1.38.0"
   tom_terminal_view:
     dependency: transitive
     description:
