@@ -613,6 +613,8 @@
           "allFilterChip": {},
           "errorsFilterChip": {},
           "warningsFilterChip": {},
+          "infosFilterChip": {},
+          "sourceFilterChip": {},
           "filterSearchField": {},
           "useRegexIconButton": {},
           "matchWordIconButton": {},
@@ -636,7 +638,8 @@
             "tags": [
               "destructive"
             ]
-          }
+          },
+          "copyIconButton": {}
         }
       }
     },
@@ -2178,6 +2181,253 @@
             "edit"
           ]
         }
+      },
+      "generic": {
+        "itemEditor": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "addTypeButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "removeTypeIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "addExtensionButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "addPersonButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "cancelButton": {},
+        "saveButton": {
+          "tags": [
+            "edit"
+          ]
+        }
+      },
+      "reminders": {
+        "snoozeDialog": {},
+        "snoozeFiveMinutesButton": {},
+        "snoozeOneHourButton": {},
+        "snoozeTomorrowButton": {},
+        "snoozeTimeButton": {},
+        "openSubtasksDialog": {},
+        "leaveSubtasksButton": {},
+        "completeSubtasksButton": {},
+        "dismissButton": {},
+        "completeButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "snoozeButton": {
+          "tags": [
+            "edit"
+          ]
+        }
+      },
+      "reminderRow": {
+        "doneCheckbox": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "flagTooltip": {},
+        "repeatTooltip": {}
+      },
+      "smartList": {
+        "duplicateIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "filterChip": {},
+        "addFilterSelect": {},
+        "clearFiltersButton": {}
+      },
+      "reminderDetails": {
+        "titleField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "dueChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "timeChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "prioritySelect": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "flagSwitch": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "removeReminderIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "addReminderButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "repeatSelect": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "remindSelect": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "subtaskCheckbox": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "removeSubtaskIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "subtaskField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "descriptionField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "removeLinkIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "linkField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "closeButton": {},
+        "saveButton": {
+          "tags": [
+            "edit"
+          ]
+        }
+      },
+      "journal": {
+        "newEntryIconButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "quickTitleField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "quickTextField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "addEntryButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "showMoreButton": {},
+        "openDocumentButton": {},
+        "removeButton": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "openAsTodoButton": {},
+        "openInTodoViewButton": {},
+        "entryOptionsSelect": {},
+        "moveToTodoMenuItem": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "editAsTodoMenuItem": {},
+        "removeMenuItem": {
+          "tags": [
+            "edit"
+          ]
+        }
+      },
+      "journalEntry": {
+        "titleField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "dateChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "textField": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "closeButton": {},
+        "saveButton": {
+          "tags": [
+            "edit"
+          ]
+        }
+      },
+      "personPicker": {
+        "pickDialog": {},
+        "searchField": {},
+        "toChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "ccChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "bccChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "fromChip": {
+          "tags": [
+            "edit"
+          ]
+        },
+        "cancelButton": {}
       }
     },
     "tom_forge_file_editors": {
@@ -2567,12 +2817,31 @@
             "secret"
           ]
         },
+        "rememberCheckbox": {
+          "tags": [
+            "secret"
+          ]
+        },
+        "replaceRememberedCheckbox": {
+          "tags": [
+            "secret"
+          ]
+        },
         "openReadOnlyButton": {},
         "openButton": {
           "tags": [
             "secret"
           ]
         }
+      },
+      "passwordOffer": {
+        "saveButton": {
+          "tags": [
+            "secret"
+          ]
+        },
+        "neverButton": {},
+        "notNowButton": {}
       },
       "untested": {
         "dismissButton": {}

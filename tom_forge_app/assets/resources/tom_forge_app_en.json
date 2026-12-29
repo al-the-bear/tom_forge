@@ -1846,8 +1846,12 @@
         "warningsFilterChip": {
           "label": "Warnings (${count|number})"
         },
-        "infoCountText": {
-          "label": "${count|number} info"
+        "infosFilterChip": {
+          "label": "Info (${count|number})"
+        },
+        "sourceFilterChip": {
+          "label": "${source} (${count|number})",
+          "tooltip": "Show or hide this source's problems"
         },
         "filterSearchField": {
           "hint": "Filter problems..."
@@ -1863,6 +1867,9 @@
         },
         "truncatedText": {
           "label": "Showing ${shown|number} of ${total|number} items. Use filters to narrow results."
+        },
+        "noSourceText": {
+          "label": "No source"
         },
         "copyMenuItem": {
           "label": "Copy"
@@ -1910,6 +1917,15 @@
         },
         "clearIconButton": {
           "tooltip": "Clear"
+        },
+        "copyIconButton": {
+          "tooltip": "Copy the whole channel"
+        },
+        "holdsFromText": {
+          "label": "Holds text from ${time}"
+        },
+        "holdsFromTrimmedText": {
+          "label": "Holds text from ${time}; older text was dropped"
         }
       }
     }
@@ -4114,6 +4130,9 @@
       },
       "editSourceMessage": {
         "text": "Edit ${name}"
+      },
+      "storeEditMessage": {
+        "text": "Edit a todo from another view"
       }
     },
     "details": {
@@ -4608,6 +4627,787 @@
       "guidelinesBadgeMessage": {
         "one": "1 guideline aspect",
         "other": "${count} guideline aspects"
+      }
+    },
+    "generic": {
+      "headingText": {
+        "label": "All fields"
+      },
+      "groups": {
+        "identityText": {
+          "label": "Identity and types"
+        },
+        "textText": {
+          "label": "Text"
+        },
+        "classificationText": {
+          "label": "Classification"
+        },
+        "planningText": {
+          "label": "Planning"
+        },
+        "dependenciesText": {
+          "label": "Dependencies"
+        },
+        "linksText": {
+          "label": "People and links"
+        },
+        "contextText": {
+          "label": "Source and notes"
+        },
+        "provenanceText": {
+          "label": "Provenance"
+        },
+        "bodyText": {
+          "label": "Body"
+        },
+        "containerText": {
+          "label": "Children"
+        },
+        "peopleText": {
+          "label": "People"
+        },
+        "mailText": {
+          "label": "Mail"
+        },
+        "issueText": {
+          "label": "Issue"
+        },
+        "workflowText": {
+          "label": "Workflow"
+        }
+      },
+      "types": {
+        "todoText": {
+          "label": "Todo"
+        },
+        "reminderText": {
+          "label": "Reminder"
+        },
+        "issueText": {
+          "label": "Issue"
+        },
+        "dependencyChangeText": {
+          "label": "Dependency change"
+        },
+        "journalEntryText": {
+          "label": "Journal entry"
+        },
+        "mindmapNodeText": {
+          "label": "Mindmap node"
+        },
+        "emailText": {
+          "label": "Email"
+        },
+        "fromJournalText": {
+          "label": "from a membership in a journal"
+        },
+        "fromMindmapText": {
+          "label": "from a home in or a membership of a mindmap"
+        },
+        "fromMailText": {
+          "label": "from the mail extension"
+        }
+      },
+      "status": {
+        "notStartedText": {
+          "label": "Not started"
+        },
+        "inProgressText": {
+          "label": "In progress"
+        },
+        "blockedText": {
+          "label": "Blocked"
+        },
+        "decisionNeededText": {
+          "label": "Decision needed"
+        },
+        "failedText": {
+          "label": "Failed"
+        },
+        "waitingForRepeatText": {
+          "label": "Waiting for repeat"
+        },
+        "groupText": {
+          "label": "Group"
+        },
+        "noneText": {
+          "label": "Not a todo"
+        },
+        "completedText": {
+          "label": "Completed"
+        },
+        "cancelledText": {
+          "label": "Cancelled"
+        }
+      },
+      "priority": {
+        "noneText": {
+          "label": "No priority"
+        },
+        "lowText": {
+          "label": "Low"
+        },
+        "mediumText": {
+          "label": "Medium"
+        },
+        "highText": {
+          "label": "High"
+        },
+        "criticalText": {
+          "label": "Critical"
+        }
+      },
+      "fields": {
+        "idText": {
+          "label": "Id"
+        },
+        "refText": {
+          "label": "Reference to the record"
+        },
+        "titleText": {
+          "label": "Title"
+        },
+        "summaryText": {
+          "label": "Summary"
+        },
+        "descriptionText": {
+          "label": "Description"
+        },
+        "categoriesText": {
+          "label": "Categories"
+        },
+        "tagsText": {
+          "label": "Tags"
+        },
+        "statusText": {
+          "label": "Status"
+        },
+        "priorityText": {
+          "label": "Priority"
+        },
+        "flagText": {
+          "label": "Flagged"
+        },
+        "startText": {
+          "label": "Start"
+        },
+        "dueText": {
+          "label": "Due"
+        },
+        "estimateText": {
+          "label": "Estimate"
+        },
+        "remindersText": {
+          "label": "Reminders"
+        },
+        "repeatText": {
+          "label": "Repeat"
+        },
+        "nextRepeatText": {
+          "label": "Next repetition"
+        },
+        "repeatCountText": {
+          "label": "Times repeated"
+        },
+        "remindText": {
+          "label": "Keep reminding"
+        },
+        "nextRemindText": {
+          "label": "Next reminder"
+        },
+        "remindCountText": {
+          "label": "Reminders sent"
+        },
+        "completedDateText": {
+          "label": "Completed on"
+        },
+        "completedByText": {
+          "label": "Completed by"
+        },
+        "dependenciesText": {
+          "label": "Dependencies"
+        },
+        "blockedByText": {
+          "label": "Blocked by"
+        },
+        "blockingText": {
+          "label": "Blocking"
+        },
+        "blockedUntilText": {
+          "label": "Blocked until"
+        },
+        "comprisedOfText": {
+          "label": "Members"
+        },
+        "assigneesText": {
+          "label": "Assignees"
+        },
+        "membershipsText": {
+          "label": "Memberships"
+        },
+        "referencesText": {
+          "label": "External links"
+        },
+        "relatedText": {
+          "label": "Related items"
+        },
+        "sourceText": {
+          "label": "Source"
+        },
+        "notesText": {
+          "label": "Notes"
+        },
+        "createdText": {
+          "label": "Created"
+        },
+        "updatedText": {
+          "label": "Updated"
+        },
+        "authorText": {
+          "label": "Author"
+        },
+        "editedByText": {
+          "label": "Edited by"
+        },
+        "bodyTypeText": {
+          "label": "Body type"
+        },
+        "bodyText": {
+          "label": "Body"
+        },
+        "presentationText": {
+          "label": "Presentation"
+        },
+        "templateText": {
+          "label": "Template"
+        },
+        "childrenText": {
+          "label": "Children"
+        },
+        "peopleText": {
+          "label": "People"
+        },
+        "mailText": {
+          "label": "Mail"
+        },
+        "issueText": {
+          "label": "Issue"
+        },
+        "decisionsText": {
+          "label": "Decisions"
+        },
+        "userActionText": {
+          "label": "Yours to do"
+        },
+        "scopeText": {
+          "label": "Scope"
+        },
+        "workAnalysisText": {
+          "label": "Work analysis"
+        },
+        "executionRoleText": {
+          "label": "Execution role"
+        },
+        "qaRoleText": {
+          "label": "QA role"
+        },
+        "orchestrationRoleText": {
+          "label": "Orchestration role"
+        },
+        "bundleIdText": {
+          "label": "Bundle"
+        },
+        "roleText": {
+          "label": "Role"
+        },
+        "guidelinesText": {
+          "label": "Guidelines"
+        },
+        "guidelinesTextText": {
+          "label": "Guidelines text"
+        },
+        "profileText": {
+          "label": "Profile"
+        },
+        "chatVariablesText": {
+          "label": "Chat variables"
+        },
+        "revisioningModeText": {
+          "label": "Revisioning mode"
+        },
+        "reviewText": {
+          "label": "Review"
+        },
+        "productText": {
+          "label": "Product"
+        },
+        "groupKindText": {
+          "label": "Group kind"
+        },
+        "releaseText": {
+          "label": "Release"
+        },
+        "releasePhaseText": {
+          "label": "Release phase"
+        },
+        "changeItemText": {
+          "label": "Change item"
+        },
+        "workTypeText": {
+          "label": "Work type"
+        },
+        "phasesText": {
+          "label": "Phases"
+        },
+        "generatedText": {
+          "label": "Generated"
+        },
+        "reviewRoundText": {
+          "label": "Review round"
+        },
+        "reworkRoundText": {
+          "label": "Rework round"
+        },
+        "specText": {
+          "label": "Specification"
+        },
+        "originCorrelationIdText": {
+          "label": "Origin correlation id"
+        },
+        "internalCorrelationIdText": {
+          "label": "Internal correlation id"
+        },
+        "remindTargetText": {
+          "label": "Reminder target"
+        },
+        "remindPromptText": {
+          "label": "Reminder prompt"
+        },
+        "derivedFromText": {
+          "label": "Derived from"
+        },
+        "feedbackSourceText": {
+          "label": "Feedback source"
+        },
+        "filedByText": {
+          "label": "Filed by"
+        },
+        "onDoneText": {
+          "label": "When done"
+        },
+        "onEventText": {
+          "label": "On events"
+        },
+        "migratedFromText": {
+          "label": "Migrated from"
+        },
+        "processesText": {
+          "label": "Processes"
+        },
+        "lastAnswerText": {
+          "label": "Last answer"
+        },
+        "resourcesText": {
+          "label": "Resources"
+        },
+        "claimHoldText": {
+          "label": "Hold claims"
+        },
+        "claimFreeText": {
+          "label": "Free claims"
+        },
+        "dueRemindedText": {
+          "label": "Due reminder sent"
+        },
+        "archivedText": {
+          "label": "Archived on"
+        },
+        "deletedText": {
+          "label": "Deleted on"
+        }
+      },
+      "hiddenText": {
+        "label": "Hidden"
+      },
+      "dateHintText": {
+        "label": "yyyy-MM-dd"
+      },
+      "invalidMessage": {
+        "text": "Not kept: ${error}"
+      },
+      "identityMessage": {
+        "text": "The item's identity; it does not change."
+      },
+      "derivedMessage": {
+        "text": "Derived from the items blocked by this one."
+      },
+      "readOnlyMessage": {
+        "text": "The item's home is read-only: nothing can be changed here."
+      },
+      "concealedMessage": {
+        "text": "A password item: its values are not shown."
+      },
+      "notInDocumentMessage": {
+        "text": "Not stored in documents"
+      },
+      "notInTodoFileMessage": {
+        "text": "Not stored in todo files"
+      },
+      "notInCollaborationMessage": {
+        "text": "Not stored in the collaboration file"
+      },
+      "notInIssuesMessage": {
+        "text": "Not stored in GitHub issues"
+      },
+      "notInMailMessage": {
+        "text": "Not stored in the mail store"
+      },
+      "notInStoreMessage": {
+        "text": "Not stored where this item is kept"
+      },
+      "addTypeButton": {
+        "label": "Add ${type}"
+      },
+      "removeTypeIconButton": {
+        "tooltip": "Remove this type"
+      },
+      "addExtensionButton": {
+        "label": "Add ${extension}"
+      },
+      "addPersonButton": {
+        "label": "Add person…"
+      },
+      "cancelButton": {
+        "label": "Cancel"
+      },
+      "saveButton": {
+        "label": "Save"
+      }
+    },
+    "reminders": {
+      "readOnlyText": {
+        "label": "Its home is read-only: open it to see it; it cannot be completed or snoozed here."
+      },
+      "snoozeDialog": {
+        "title": "Snooze until"
+      },
+      "snoozeFiveMinutesButton": {
+        "label": "5 minutes"
+      },
+      "snoozeOneHourButton": {
+        "label": "1 hour"
+      },
+      "snoozeTomorrowButton": {
+        "label": "Tomorrow at ${time}"
+      },
+      "snoozeTimeButton": {
+        "label": "Pick a time…"
+      },
+      "openSubtasksDialog": {
+        "title": "Open subtasks"
+      },
+      "openSubtasksMessage": {
+        "one": "It has 1 open subtask. Complete it too?",
+        "other": "It has ${count} open subtasks. Complete them too?"
+      },
+      "leaveSubtasksButton": {
+        "label": "Leave them open"
+      },
+      "completeSubtasksButton": {
+        "label": "Complete them too"
+      },
+      "completeButton": {
+        "label": "Complete"
+      },
+      "snoozeButton": {
+        "label": "Snooze"
+      },
+      "dismissButton": {
+        "label": "Dismiss"
+      }
+    },
+    "reminderRow": {
+      "dueChipText": {
+        "label": "%{if ${time}}${day}, ${time}%{else}${day}%{endif}"
+      },
+      "lowMarksText": {
+        "label": "!"
+      },
+      "mediumMarksText": {
+        "label": "!!"
+      },
+      "highMarksText": {
+        "label": "!!!"
+      },
+      "criticalMarksText": {
+        "label": "!!!!"
+      },
+      "doneCheckbox": {
+        "semanticLabel": "Done"
+      },
+      "flagTooltip": {
+        "tooltip": "Flagged"
+      },
+      "repeatTooltip": {
+        "tooltip": "Repeats"
+      }
+    },
+    "smartList": {
+      "todayText": {
+        "label": "Today"
+      },
+      "scheduledText": {
+        "label": "Scheduled"
+      },
+      "flaggedText": {
+        "label": "Flagged"
+      },
+      "allText": {
+        "label": "All"
+      },
+      "completedText": {
+        "label": "Completed"
+      },
+      "duplicateIconButton": {
+        "tooltip": "Duplicate as new smart list"
+      },
+      "filterChip": {
+        "label": "${label}",
+        "deleteButtonTooltipMessage": "Remove this filter"
+      },
+      "chipText": {
+        "label": "${filter}: ${value}"
+      },
+      "addFilterSelect": {
+        "tooltip": "Add filter"
+      },
+      "clearFiltersButton": {
+        "label": "Clear filters"
+      },
+      "emptyText": {
+        "label": "Nothing here."
+      },
+      "noDateText": {
+        "label": "No date"
+      },
+      "typesFilterText": {
+        "label": "Type"
+      },
+      "listsFilterText": {
+        "label": "List"
+      },
+      "storesFilterText": {
+        "label": "Store"
+      },
+      "categoriesFilterText": {
+        "label": "Category"
+      },
+      "tagsFilterText": {
+        "label": "Tag"
+      },
+      "prioritiesFilterText": {
+        "label": "Priority"
+      },
+      "flaggedFilterText": {
+        "label": "Flagged"
+      },
+      "countMessage": {
+        "one": "1 item",
+        "other": "${count} items"
+      }
+    },
+    "reminderDetails": {
+      "headingText": {
+        "label": "Reminder"
+      },
+      "titleField": {
+        "label": "Title"
+      },
+      "dueChip": {
+        "label": "%{if ${due}}Due ${due}%{else}No due date%{endif}",
+        "deleteButtonTooltipMessage": "Clear due date"
+      },
+      "timeChip": {
+        "label": "%{if ${time}}At ${time}%{else}Add a time%{endif}"
+      },
+      "prioritySelect": {
+        "label": "Priority"
+      },
+      "flagSwitch": {
+        "label": "Flagged"
+      },
+      "remindersText": {
+        "label": "Reminders"
+      },
+      "reminderEntryText": {
+        "label": "${day}, ${time}"
+      },
+      "removeReminderIconButton": {
+        "tooltip": "Remove this reminder"
+      },
+      "addReminderButton": {
+        "label": "Add reminder…"
+      },
+      "repeatSelect": {
+        "label": "Repeat"
+      },
+      "remindSelect": {
+        "label": "Remind me"
+      },
+      "repeatNoneText": {
+        "label": "Never"
+      },
+      "repeatDailyText": {
+        "label": "Daily"
+      },
+      "repeatWeeklyText": {
+        "label": "Weekly"
+      },
+      "repeatMonthlyText": {
+        "label": "Monthly"
+      },
+      "repeatYearlyText": {
+        "label": "Yearly"
+      },
+      "remindStateText": {
+        "label": "Next: ${next} · reminded ${count} times"
+      },
+      "subtasksText": {
+        "label": "Subtasks"
+      },
+      "subtaskCheckbox": {
+        "semanticLabel": "Subtask done"
+      },
+      "removeSubtaskIconButton": {
+        "tooltip": "Remove this subtask"
+      },
+      "subtaskField": {
+        "label": "Add a subtask"
+      },
+      "descriptionField": {
+        "label": "Notes"
+      },
+      "linksText": {
+        "label": "Links"
+      },
+      "removeLinkIconButton": {
+        "tooltip": "Remove this link"
+      },
+      "linkField": {
+        "label": "Add a link (#id or document#id)"
+      },
+      "closeButton": {
+        "label": "Close"
+      },
+      "saveButton": {
+        "label": "Save"
+      }
+    },
+    "journal": {
+      "countMessage": {
+        "one": "1 entry",
+        "other": "${count} entries"
+      },
+      "newEntryIconButton": {
+        "tooltip": "New entry"
+      },
+      "quickTitleField": {
+        "label": "Title"
+      },
+      "quickTextField": {
+        "label": "Text (Markdown)"
+      },
+      "addEntryButton": {
+        "label": "Add entry"
+      },
+      "emptyText": {
+        "label": "No entries yet."
+      },
+      "noDateText": {
+        "label": "No date"
+      },
+      "showMoreButton": {
+        "label": "Show ${count} more"
+      },
+      "alsoInText": {
+        "label": "also in ${journals}"
+      },
+      "notLoadedText": {
+        "label": "Not loaded"
+      },
+      "openDocumentButton": {
+        "label": "Open"
+      },
+      "migratedText": {
+        "label": "Migrated to todo · ${status}"
+      },
+      "removeButton": {
+        "label": "Remove from journal"
+      },
+      "openAsTodoButton": {
+        "label": "Open as todo"
+      },
+      "openInTodoViewButton": {
+        "label": "Open in Todo View"
+      },
+      "entryOptionsSelect": {
+        "tooltip": "Entry options"
+      },
+      "moveToTodoMenuItem": {
+        "label": "Move to todo"
+      },
+      "editAsTodoMenuItem": {
+        "label": "Edit as todo"
+      },
+      "removeMenuItem": {
+        "label": "Remove from journal"
+      }
+    },
+    "journalEntry": {
+      "headingText": {
+        "label": "Journal entry"
+      },
+      "titleField": {
+        "label": "Title"
+      },
+      "dateChip": {
+        "label": "${day}, ${time}"
+      },
+      "textField": {
+        "label": "Text (Markdown)"
+      },
+      "closeButton": {
+        "label": "Close"
+      },
+      "saveButton": {
+        "label": "Save"
+      }
+    },
+    "personPicker": {
+      "pickDialog": {
+        "title": "Add a person"
+      },
+      "searchField": {
+        "label": "Search name or address"
+      },
+      "toChip": {
+        "label": "To"
+      },
+      "ccChip": {
+        "label": "Cc"
+      },
+      "bccChip": {
+        "label": "Bcc"
+      },
+      "fromChip": {
+        "label": "From"
+      },
+      "emptyText": {
+        "label": "No contact matches."
+      },
+      "cancelButton": {
+        "label": "Cancel"
       }
     }
   },
@@ -5638,6 +6438,18 @@
       "wrongPasswordText": {
         "label": "Wrong password. Try again."
       },
+      "placeText": {
+        "label": "${headline} in ${document}"
+      },
+      "rememberedDidNotFitText": {
+        "label": "The password remembered in this document did not fit."
+      },
+      "rememberCheckbox": {
+        "label": "Remember in this document"
+      },
+      "replaceRememberedCheckbox": {
+        "label": "Replace the remembered password"
+      },
       "passwordField": {
         "label": "Password"
       },
@@ -5646,6 +6458,20 @@
       },
       "openButton": {
         "label": "Open"
+      }
+    },
+    "passwordOffer": {
+      "saveText": {
+        "label": "Save the password of ${name} in ${container}?"
+      },
+      "saveButton": {
+        "label": "Save"
+      },
+      "neverButton": {
+        "label": "Never for this file"
+      },
+      "notNowButton": {
+        "label": "Not now"
       }
     },
     "untested": {
