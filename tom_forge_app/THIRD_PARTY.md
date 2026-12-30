@@ -43,6 +43,21 @@ the locations given, and from pub.dev under the package's name.
 | --- | --- | --- |
 | `dbus` | <https://github.com/canonical/dbus.dart>, by Canonical | `tom_forge_ui` → `file_picker` → `file_picker_linux` (the Linux file dialog over the desktop portal) |
 
+## Modified third-party work
+
+Two packages Tom Forge links are modified copies of other people's work,
+kept under the upstream's licence. Their upstream, what was changed and where
+the modified source is are recorded in Tom Forge Modules' `THIRD_PARTY.md`
+(`tom_ai/modules_forge/THIRD_PARTY.md`, *Modified third-party work*); this
+table names them. `test/qim_none1_licence_audit_test.dart` admits a `tom_*`
+package under a licence other than BSD-3-Clause only when it has a row here
+and its licence is permissive.
+
+| Package | Modified work | Licence | Reached through |
+| --- | --- | --- | --- |
+| `tom_kpasslib` | `kpasslib` (KDBX), by Vladimir Skorokhodov | MIT | the sheet and contacts editors (`tom_forge_sheet_editor`, `tom_forge_contacts_editor`) → `tom_forge_section_documents` → `tom_kdbx_store` |
+| `pluto_grid` | `pluto_grid` (the al-the-bear fork with per-row heights), by PlutoGrid | MIT | the sheet editor (`tom_forge_sheet_editor`) → `tom_sheet_ui` |
+
 ## Vendored and shipped components
 
 Native and web components that reach a user without being a Dart package:

@@ -45,10 +45,10 @@ packages:
     dependency: transitive
     description:
       name: asn1lib
-      sha256: ee77cac69a65f809e24c902f68c0e7c733312d301b367cc698cc3aed8b6c884a
+      sha256: "658125e2852ccd405688d51767519ac943f86da0c14ab6b9a73353bdbec135e2"
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.9"
+    version: "1.6.10"
   async:
     dependency: transitive
     description:
@@ -917,6 +917,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
+  pluto_grid:
+    dependency: transitive
+    description:
+      path: "."
+      ref: "tom/8.1.0-row-heights"
+      resolved-ref: "17437d2dd5d44cb117d913c3a000e5426a546b58"
+      url: "https://github.com/al-the-bear/tom_pluto_grid.git"
+    source: git
+    version: "8.1.0"
   pointycastle:
     dependency: transitive
     description:
@@ -989,6 +998,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.2.1"
+  rxdart:
+    dependency: transitive
+    description:
+      name: rxdart
+      sha256: "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.28.0"
   schema_engine:
     dependency: transitive
     description:
@@ -1193,6 +1210,20 @@ packages:
       relative: true
     source: path
     version: "0.5.0"
+  tom_contacts_model:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules/tom_contacts_model"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_contacts_ui:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules/tom_contacts_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_core_kernel:
     dependency: transitive
     description:
@@ -1205,10 +1236,33 @@ packages:
     dependency: "direct main"
     description:
       name: tom_core_kernel_base
-      sha256: abf9b27ada08502bcc2281b955e5cd0420cae36608828eaf40b5f6112aa3320e
+      sha256: d176be98a2737d8cc37e1f95dc3c4ddba8e3f4882b80d434a79a935bbb39c8a6
       url: "https://pub.dev"
     source: hosted
-    version: "1.5.1"
+    version: "1.5.2"
+  tom_core_storage:
+    dependency: transitive
+    description:
+      name: tom_core_storage
+      sha256: aa80a4ee1bee54d7bc25042b3796be83078cdffb4587b05b5672c8da0915d1f9
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.8"
+  tom_core_sync:
+    dependency: transitive
+    description:
+      name: tom_core_sync
+      sha256: "8126322959d85ca2ac75bcdd9a416686b6145da81546e368d793e47334509895"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
+  tom_credentials_ui:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules/tom_credentials_ui"
+      relative: true
+    source: path
+    version: "0.2.1"
   tom_crypto:
     dependency: transitive
     description:
@@ -1254,6 +1308,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.5.5"
+  tom_document_format:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules/tom_document_format"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_editors_shared:
     dependency: "direct main"
     description:
@@ -1310,6 +1371,13 @@ packages:
     dependency: "direct main"
     description:
       path: "../../tom_ai/modules_forge/tom_forge_command_palette"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_forge_contacts_editor:
+    dependency: "direct main"
+    description:
+      path: "../../tom_ai/modules_forge/tom_forge_contacts_editor"
       relative: true
     source: path
     version: "0.1.0"
@@ -1481,6 +1549,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  tom_forge_section_documents:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules_forge/tom_forge_section_documents"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_forge_shared_ui:
     dependency: transitive
     description:
@@ -1488,6 +1563,13 @@ packages:
       relative: true
     source: path
     version: "0.2.0"
+  tom_forge_sheet_editor:
+    dependency: "direct main"
+    description:
+      path: "../../tom_ai/modules_forge/tom_forge_sheet_editor"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_forge_shell:
     dependency: "direct main"
     description:
@@ -1530,6 +1612,21 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  tom_formula:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules/tom_formula"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_git:
+    dependency: transitive
+    description:
+      name: tom_git
+      sha256: "3b297d9282d858b54d3a0fe126ac480ab263dda76eddf4c9a55ed34ff22a6413"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.0"
   tom_github_api:
     dependency: transitive
     description:
@@ -1545,6 +1642,22 @@ packages:
       relative: true
     source: path
     version: "0.2.1"
+  tom_kdbx_store:
+    dependency: transitive
+    description:
+      name: tom_kdbx_store
+      sha256: "459d77c99785a6f3777950a0a236bcc42233ec3062c823b77e39efcbb4ac60c9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.6"
+  tom_kpasslib:
+    dependency: transitive
+    description:
+      name: tom_kpasslib
+      sha256: dfd344599dd217c8e3e8e31aa70881f0efd6af618008263dc51b87670d7a08ab
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.2+tom.5"
   tom_llm:
     dependency: transitive
     description:
@@ -1691,6 +1804,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.17"
+  tom_sheet:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules/tom_sheet"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_sheet_ui:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules/tom_sheet_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_som_dart_runtime:
     dependency: transitive
     description:

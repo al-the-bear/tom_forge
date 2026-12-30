@@ -50,9 +50,18 @@ const _forgeAdmits = {...TomLicence.permissive, TomLicence.mpl2};
 
 /// The packages `THIRD_PARTY.md` lists in its MPL-2.0 table: the first
 /// column of each row, a package name in backticks.
-Set<String> _noticedMpl(File notice) {
+Set<String> _noticedMpl(File notice) => _tablePackages(notice, '## MPL-2.0');
+
+/// The packages `THIRD_PARTY.md` lists as modified third-party work: copies
+/// of others' work kept under the upstream's licence.
+Set<String> _modifiedWorks(File notice) =>
+    _tablePackages(notice, '## Modified third-party work');
+
+/// The first column of each row of the table under [heading], a package
+/// name in backticks.
+Set<String> _tablePackages(File notice, String heading) {
   final lines = notice.readAsLinesSync();
-  final start = lines.indexWhere((l) => l.startsWith('## MPL-2.0'));
+  final start = lines.indexWhere((l) => l.startsWith(heading));
   if (start < 0) return {};
   final names = <String>{};
   for (final line in lines.skip(start + 1)) {
@@ -132,17 +141,28 @@ void main() {
       },
     );
 
-    test('QIMN1-3: every Tom package the app links is BSD-3-Clause', () {
+    test('QIMN1-3: every Tom package the app links is BSD-3-Clause, but a '
+        'modified third-party work THIRD_PARTY.md names, which keeps its '
+        'permissive upstream licence', () {
       final audit = tomAuditLicences(linked, admitted: _forgeAdmits);
+      final modified = _modifiedWorks(File(p.join(appRoot, 'THIRD_PARTY.md')));
       final tom = linked.where((e) => e.name.startsWith('tom_'));
       expect(tom, isNotEmpty);
       for (final package in tom) {
-        expect(
-          audit.granted[package.name],
-          TomLicence.bsd3,
-          reason: package.name,
-        );
+        final granted = audit.granted[package.name];
+        if (modified.contains(package.name)) {
+          expect(
+            TomLicence.permissive,
+            contains(granted),
+            reason: '${package.name} is a modified work under $granted',
+          );
+        } else {
+          expect(granted, TomLicence.bsd3, reason: package.name);
+        }
       }
+      // Every row names a package the app links.
+      final names = linked.map((e) => e.name).toSet();
+      expect(names, containsAll(modified));
     });
   });
 

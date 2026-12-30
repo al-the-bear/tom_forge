@@ -21,6 +21,7 @@ import 'package:tom_forge_suite/forge_suite.dart';
 import 'package:tom_forge_kit/tom_forge_kit.dart';
 import 'package:tom_forge_shell/tom_forge_shell.dart'
     show
+        DefaultLayoutController,
         DefaultShellApi,
         ForgeApplication,
         ForgeModule,
@@ -305,7 +306,8 @@ void main() {
 
   test('FS-6-B: the office kinds open in the office editors, with '
       'LibreOfficeKit the default and ZetaOffice under Open With, one module '
-      'each; the file editors leave them alone, .csv stays theirs', () async {
+      'each; the file editors leave them alone, and .csv goes to the sheet '
+      'editor', () async {
     final shell = _shell();
     addTearDown(shell.dispose);
     final suite = await composeForgeSuite(
@@ -351,10 +353,16 @@ void main() {
       'libreoffice',
       reason: 'LibreOffice\'s External Tools row',
     );
+    // A .csv file is no office kind; the file editors, which would open it
+    // only as plain text, leave it to the sheet editor type.
     final csv = Uri.file('/docs/data.csv');
     expect(suite.officeLokModule.handles(csv), isFalse);
     expect(suite.officeZetaOfficeModule.handles(csv), isFalse);
-    expect(suite.fileEditorsModule.editorFor(csv), isNotNull);
+    expect(suite.fileEditorsModule.editorFor(csv), isNull);
+    expect(
+      (shell.layout as DefaultLayoutController).editorTypes.map((t) => t.id),
+      contains('sheet'),
+    );
   });
 
   test('FS-7: a given LibreOfficeKit module is the suite\'s: its detection '

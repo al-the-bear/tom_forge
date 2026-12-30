@@ -64,6 +64,12 @@ dependencies:
     path: ../../tom_ai/modules_forge/tom_forge_dart_editor
   tom_forge_yaml_editor:
     path: ../../tom_ai/modules_forge/tom_forge_yaml_editor
+  # The sheet (.csv) and contacts (.vcf) editor adapters (the suite composes
+  # their editor types; the test configuration registers them as it does).
+  tom_forge_sheet_editor:
+    path: ../../tom_ai/modules_forge/tom_forge_sheet_editor
+  tom_forge_contacts_editor:
+    path: ../../tom_ai/modules_forge/tom_forge_contacts_editor
   tom_forge_platform_secrets:
     path: ../../tom_ai/modules_forge/tom_forge_platform_secrets
   tom_forge_desktop_host:
@@ -130,6 +136,16 @@ dev_dependencies:
     path: ../../tom_ai/modules_forge/tom_forge_md_editor_testing
   tom_forge_yaml_editor_testing:
     path: ../../tom_ai/modules_forge/tom_forge_yaml_editor_testing
+  # The sheet's cells, cell addresses and grid, and the contacts' values, which the sheet and
+  # contacts editors' test edits through (forgeadapt1).
+  tom_sheet:
+    path: ../../tom_ai/modules/tom_sheet
+  tom_sheet_ui:
+    path: ../../tom_ai/modules/tom_sheet_ui
+  tom_contacts_model:
+    path: ../../tom_ai/modules/tom_contacts_model
+  tom_formula:
+    path: ../../tom_ai/modules/tom_formula
   flutter_lints: ^6.0.0
   # Joining the paths the licence audit test reads and writes.
   path: ^1.9.0
