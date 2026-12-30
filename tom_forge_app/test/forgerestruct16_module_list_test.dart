@@ -80,6 +80,7 @@ void main() {
       suite.officeZetaOfficeModule,
       suite.pdfiumModule,
       suite.pdfJsModule,
+      suite.sectionDocumentsModule,
     ]);
     expect(
       suite.fileEditorsModule.fileKinds.kinds.map((k) => k.id),
@@ -137,6 +138,7 @@ void main() {
     for (final getter in <Object Function()>[
       () => suite.pdfiumModule,
       () => suite.pdfJsModule,
+      () => suite.sectionDocumentsModule,
       () => suite.officeLokModule,
       () => suite.officeZetaOfficeModule,
       () => suite.websiteModule,
