@@ -146,6 +146,16 @@ dev_dependencies:
     path: ../../tom_ai/modules/tom_contacts_model
   tom_formula:
     path: ../../tom_ai/modules/tom_formula
+  # The single-section documents' test: the format and its KDBX form, the
+  # board, the todo status and the two kinds' packages (forgeadapt2).
+  tom_document_format:
+    path: ../../tom_ai/modules/tom_document_format
+  tom_board:
+    path: ../../tom_ai/modules/tom_board
+  tom_todo_model: ^8.0.0
+  tom_kdbx_store: ^0.2.6
+  tom_forge_board_editor:
+    path: ../../tom_ai/modules_forge/tom_forge_board_editor
   flutter_lints: ^6.0.0
   # Joining the paths the licence audit test reads and writes.
   path: ^1.9.0

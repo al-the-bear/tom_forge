@@ -1195,6 +1195,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.8.0"
+  tom_board:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules/tom_board"
+      relative: true
+    source: path
+    version: "0.1.0"
+  tom_board_ui:
+    dependency: transitive
+    description:
+      path: "../../tom_ai/modules/tom_board_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_build_base:
     dependency: transitive
     description:
@@ -1309,7 +1323,7 @@ packages:
     source: hosted
     version: "0.5.5"
   tom_document_format:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       path: "../../tom_ai/modules/tom_document_format"
       relative: true
@@ -1367,6 +1381,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.0"
+  tom_forge_board_editor:
+    dependency: "direct dev"
+    description:
+      path: "../../tom_ai/modules_forge/tom_forge_board_editor"
+      relative: true
+    source: path
+    version: "0.1.0"
   tom_forge_command_palette:
     dependency: "direct main"
     description:
@@ -1643,7 +1664,7 @@ packages:
     source: path
     version: "0.2.1"
   tom_kdbx_store:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: tom_kdbx_store
       sha256: "459d77c99785a6f3777950a0a236bcc42233ec3062c823b77e39efcbb4ac60c9"
@@ -1848,7 +1869,7 @@ packages:
     source: path
     version: "0.3.1"
   tom_todo_model:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: tom_todo_model
       sha256: "81764fef5377013680bc325c6f7dddf0ebf228a975e09585eb9dd9c1db2685c4"
