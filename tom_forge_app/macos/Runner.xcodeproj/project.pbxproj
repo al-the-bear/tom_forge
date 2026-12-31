@@ -368,7 +368,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$PROJECT_DIR\"/scripts/bundle_native_binaries.sh\n";
+			shellScript = "cd \"$PROJECT_DIR/..\" && \"${TOM_BINARY_PATH:-$PROJECT_DIR/../../../tom_binaries/tom}/darwin-arm64/buildkit\" :bundle-native\n";
 		};
 		3399D490228B24CF009A79C7 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;

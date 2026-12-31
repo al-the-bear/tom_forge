@@ -193,3 +193,19 @@ tom-resources:
       package: tom_website_editor
     - scope: tom_website_editor.tom_website_editor_core
       package: tom_website_editor_core
+
+# The native parts of the office and PDF editors in the macOS app bundle, so
+# a release started from the Finder (no TOM_BINARY_PATH) finds them there
+# (tom_basics' TomNativeBinaries looks in the bundle first): the Runner
+# target's "Bundle Native Binaries" Run Script phase runs
+# `buildkit :bundle-native`. Debug builds skip (flutter run finds the
+# binaries through TOM_BINARY_PATH); the binaries layer is the workspace's
+# tom_binaries clone unless TOM_BINARIES_ROOT / TOM_BINARY_PATH say otherwise.
+bundle-native:
+  files:
+    - {from: "tom/{platform}/tom_office_host", to: Contents/MacOS, sign: tom_office_host}
+    - {from: "tom/{platform}/libtom_office_host_lok.dylib", to: Contents/MacOS, sign: libtom_office_host_lok}
+    - {from: "pdfium/{platform}/libpdfium.dylib", to: Contents/Frameworks, sign: libpdfium}
+    - {from: "pdfium/{platform}/pdfium.version.json", to: Contents/Resources}
+    - {from: "pdfium/{platform}/LICENSE", to: Contents/Resources/licenses/pdfium, optional: true, fresh: true}
+    - {from: "pdfium/{platform}/licenses/", to: Contents/Resources/licenses/pdfium, optional: true}

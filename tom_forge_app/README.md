@@ -52,9 +52,10 @@ The macOS build needs CocoaPods on the `PATH` (`/opt/homebrew/bin`).
 **Native binaries in the release bundle.** An app started from the Finder sees
 no shell variable, so a release carries the native parts of the office and PDF
 editors in its bundle, where `tom_basics`' `TomNativeBinaries` looks first. The
-Runner target's last build phase, *Bundle Native Binaries*
-(`macos/scripts/bundle_native_binaries.sh`), copies them from the binaries
-layer on every `flutter build macos --release` (and `--profile`):
+Runner target's last build phase, *Bundle Native Binaries*, runs
+`buildkit :bundle-native`, which places the files the `bundle-native:` block
+of `buildkit.yaml` declares, from the binaries layer, on every
+`flutter build macos --release` (and `--profile`):
 
 - `Contents/MacOS/`: `tom_office_host` and its trampoline
   `libtom_office_host_lok.dylib`, from `tom_binaries/tom/darwin-arm64/`;
@@ -63,9 +64,12 @@ layer on every `flutter build macos --release` (and `--profile`):
 - `Contents/Resources/`: `pdfium.version.json` and PDFium's licences
   (`licenses/pdfium/`: its `LICENSE` and `licenses/`), from the same folder.
 
-The `tom_binaries` clone is `TOM_BINARIES_ROOT` (environment or build
-setting), else the parent of `TOM_BINARY_PATH`, else the clone beside
-`tom_forge` in the agent container (`../../../tom_binaries` from `macos/`). A
+The phase calls the buildkit of `TOM_BINARY_PATH` (else the one of the
+`tom_binaries` clone beside `tom_forge`), so it runs from the Xcode GUI too,
+whose `PATH` has no buildkit. The `tom_binaries` clone is `TOM_BINARIES_ROOT`
+(environment or build setting), else the parent of `TOM_BINARY_PATH`, else
+the workspace's binaries repository (the clone beside `tom_forge` in the
+agent container). A
 release or profile build fails, naming the missing files, when one of them is
 not there. Debug builds skip the phase — `flutter run` finds the binaries
 through `TOM_BINARY_PATH`, so a rebuilt helper is used without rebuilding the
