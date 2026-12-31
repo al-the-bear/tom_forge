@@ -64,6 +64,14 @@ const Map<String, int> _layers = <String, int>{
   'tom_forge_pdf_pdfjs': 3,
   'tom_forge_office_lok': 3,
   'tom_forge_office_zetaoffice': 3,
+  // Single-section Webwork documents in Forge: what the section editors
+  // share (opening, the key, saving into the container), on the kit; the
+  // section editors are adapters of the sheet, contacts and board widgets
+  // that may take it (PL-2), as an adapter takes the shared look.
+  'tom_forge_section_documents': 3,
+  'tom_forge_sheet_editor': 3,
+  'tom_forge_contacts_editor': 3,
+  'tom_forge_board_editor': 3,
   // The views as kit components, one package each (see _views): usable in
   // any layout, contributed through the module registry and placed by their
   // hints; the shell takes none of them (PL-11).
@@ -189,7 +197,14 @@ const Map<String, String> _editorAdapters = <String, String>{
   'tom_forge_pdf_pdfjs': 'tom_pdf_pdfjs',
   'tom_forge_office_lok': 'tom_office_editor',
   'tom_forge_office_zetaoffice': 'tom_office_zetaoffice',
+  'tom_forge_sheet_editor': 'tom_sheet_ui',
+  'tom_forge_contacts_editor': 'tom_contacts_ui',
+  'tom_forge_board_editor': 'tom_board_ui',
 };
+
+/// What the section editors share (layer 3), which an editor adapter may
+/// take within its layer (PL-2), never the other way.
+const String _sectionDocuments = 'tom_forge_section_documents';
 
 /// The views (layer 3): kit components in a package each (CMP-2, R5), each
 /// contributing its view through the module registry with a layout-free
@@ -264,11 +279,6 @@ const Map<String, Map<String, String>> _viewExtras =
 /// packages (PL-8), each with why.
 const Map<String, Map<String, String>> _adapterExtras =
     <String, Map<String, String>>{
-      'tom_forge_plain_text_editor': {
-        'tom_file_system':
-            'the file system its forFile and fromContent factories open the '
-            'session in (an in-memory one for text without a file)',
-      },
       'tom_forge_pdf_pdfium': {
         'tom_pdf_pdfium':
             'the PDFium engine the editor runs on (its one engine: no pdf.js, '
@@ -276,8 +286,6 @@ const Map<String, Map<String, String>> _adapterExtras =
         'tom_file_session':
             'the binary save rules and the storage hook (TomBinaryFileAccess, '
             'TomDocumentStorage)',
-        'tom_file_system':
-            'the application\'s file system, for files without a local path',
       },
       'tom_forge_pdf_pdfjs': {
         'tom_pdf_editor':
@@ -286,8 +294,6 @@ const Map<String, Map<String, String>> _adapterExtras =
         'tom_file_session':
             'the binary save rules, the storage hook and the content server '
             '(TomBinaryFileAccess, TomDocumentStorage, TomLocalContentServer)',
-        'tom_file_system':
-            'the application\'s file system, for files without a local path',
       },
       'tom_forge_office_lok': {
         'tom_file_session':
@@ -300,6 +306,38 @@ const Map<String, Map<String, String>> _adapterExtras =
             'LibreOffice\'s install help and the confirmation every install '
             'needs (publisher, terms, what goes where)',
       },
+      'tom_forge_sheet_editor': {
+        _sectionDocuments:
+            'the single-section document it shows and saves into '
+            '(ForgeSectionEditorRequest), shared by the section editors',
+        'tom_sheet': 'the sheet model its grid edits, and its CSV codec',
+        'tom_formula': 'the cell addresses and values of the sheet model',
+        'tom_document_format':
+            'the section body\'s form (a spreadsheet section, D1 §7.2)',
+        'tom_core_kernel_base':
+            'the scope the grid reads its words in (TomScope)',
+      },
+      'tom_forge_contacts_editor': {
+        _sectionDocuments:
+            'the single-section document it shows and saves into '
+            '(ForgeSectionEditorRequest), shared by the section editors',
+        'tom_contacts_model': 'the contacts and their vCard codec',
+        'tom_document_format':
+            'the section body\'s form (a contacts section)',
+        'tom_core_kernel_base':
+            'the scope the contact widgets read their words in (TomScope)',
+      },
+      'tom_forge_board_editor': {
+        _sectionDocuments:
+            'the single-section document it shows and saves into '
+            '(ForgeSectionEditorRequest), shared by the section editors',
+        'tom_board': 'the board, its codec, projection and drop rules',
+        'tom_todo_model': 'the section\'s items, the board\'s cards',
+        'tom_document_format':
+            'the section body\'s form (a kanban section, D1 §7.4)',
+        'tom_core_kernel_base':
+            'the scope the board reads its words in (TomScope)',
+      },
       'tom_forge_office_zetaoffice': {
         'tom_office_editor':
             'the host interface the ZetaOffice route runs on '
@@ -307,8 +345,16 @@ const Map<String, Map<String, String>> _adapterExtras =
         'tom_file_session':
             'the binary save rules the host hands the editor and the storage '
             'hook (TomBinaryFiles, TomBinaryFileAccess, TomDocumentStorage)',
-        'tom_file_system':
-            'the application\'s file system, for files without a local path',
+      },
+    };
+
+/// What one adapter's suites take beyond its test support and what the
+/// adapter itself may take (PL-8), each with why.
+const Map<String, Map<String, String>> _adapterDevExtras =
+    <String, Map<String, String>>{
+      'tom_forge_board_editor': {
+        'tom_kdbx_store':
+            'its tests open a single-section document in the KDBX form',
       },
     };
 
@@ -488,6 +534,10 @@ void main() {
               to == 'tom_forge_shared_ui') {
             continue;
           }
+          // An adapter may take what the section editors share (layer 3).
+          if (_editorAdapters.containsKey(from) && to == _sectionDocuments) {
+            continue;
+          }
           // Within its component's layer a plugin package takes its
           // component, never the other way.
           if (_componentPlugins[from] == to) continue;
@@ -633,6 +683,9 @@ void main() {
         'tom_forge_shared_ui',
         'tom_forge_core',
         'tom_editors_shared',
+        // The file system interface the kit's own file system builds on: a
+        // file's bytes and revision, for files without a local path.
+        'tom_file_system',
       };
       // Its suites may take test support (the undo harness, its file kind's
       // undo subject); that never reaches the adapter itself.
@@ -645,12 +698,18 @@ void main() {
           continue;
         }
         for (final d in package.dependencies) {
+          // What the adapter may take, its suites may take too.
+          final allowed =
+              d.name == editor ||
+              _componentPlugins[d.name] == editor ||
+              shared.contains(d.name) ||
+              (_adapterExtras[name]?.containsKey(d.name) ?? false);
           final ok = d.dev
-              ? allowedDev.contains(d.name) || _testSupport.contains(d.name)
-              : d.name == editor ||
-                    _componentPlugins[d.name] == editor ||
-                    shared.contains(d.name) ||
-                    (_adapterExtras[name]?.containsKey(d.name) ?? false);
+              ? allowed ||
+                    allowedDev.contains(d.name) ||
+                    _testSupport.contains(d.name) ||
+                    (_adapterDevExtras[name]?.containsKey(d.name) ?? false)
+              : allowed;
           if (!ok) offenders.add('$name: ${d.name}${d.dev ? ' (dev)' : ''}');
         }
       }

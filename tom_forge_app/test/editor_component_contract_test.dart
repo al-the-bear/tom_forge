@@ -2,7 +2,8 @@
 // libraries in tom_forge_modules, cloned at tom_ai/modules_forge, and the
 // application's packages in tom_forge) is placed in the editor component
 // contract: a document editor runs the undo
-// conformance harness, a surface extends ForgeSurfaceEditor, and every
+// conformance harness, a surface extends ForgeSurfaceEditor, a host is
+// registered with the runs of what it frames, and every
 // editor component carries its debug trail, web build check and embedding
 // documentation.
 //
@@ -44,6 +45,10 @@ const Map<String, String> _documentEditors = <String, String>{
       'tom_forge_office_zetaoffice/test/undo_conformance_test.dart',
   'ForgeWebworkSectionEditor':
       'tom_webwork_forge/test/wonecmpc31_section_editor_conformance_test.dart',
+  'ForgeSheetEditor': 'tom_forge_sheet_editor/test/undo_conformance_test.dart',
+  'ForgeContactsEditor':
+      'tom_forge_contacts_editor/test/undo_conformance_test.dart',
+  'ForgeBoardEditor': 'tom_forge_board_editor/test/undo_conformance_test.dart',
 };
 
 /// Document editors whose conformance is another register entry's run,
@@ -57,6 +62,17 @@ const Map<String, String> _coveredBy = <String, String>{
       'SpecFileEditor: it adds only the file load, getContent and '
       'replaceContent; history, dirty state and views are '
       'SpecDocumentEditor\'s.',
+};
+
+/// Hosts: editors that frame another editor, whose history, dirty state and
+/// save are that editor's (`editor_component_contract.md` §2), each with the
+/// register entry whose run covers what it frames first, and why.
+const Map<String, String> _hosts = <String, String>{
+  'WebworkTabEditor':
+      'ForgeWebworkSectionEditor: a Documents-area tab shows a section '
+      'editor (or a file\'s editor through the Workspace host, a view, the '
+      'Settings page); its undo and redo go to the history of what it shows, '
+      'its dirty mark is the document\'s and saving is the document\'s.',
 };
 
 /// The editor component packages (layer 2) and the one exempt from EC-4.
@@ -179,7 +195,8 @@ void main() {
           if (!isSurface(c.name) &&
               !isTestDouble(c) &&
               !_documentEditors.containsKey(c.name) &&
-              !_coveredBy.containsKey(c.name))
+              !_coveredBy.containsKey(c.name) &&
+              !_hosts.containsKey(c.name))
             '${c.name} (${c.file})',
       ];
       expect(
@@ -189,7 +206,8 @@ void main() {
             'A ForgeEditor that holds no document extends '
             'ForgeSurfaceEditor; one that does runs the undo conformance '
             'harness and is registered here and in '
-            'editor_component_contract.md §2.\n${unplaced.join('\n')}',
+            'editor_component_contract.md §2; one that frames another '
+            'editor is registered as a host.\n${unplaced.join('\n')}',
       );
     });
 
@@ -212,6 +230,12 @@ void main() {
             offenders.add('${entry.key}: ${entry.value} never constructs it');
           }
         }
+        for (final entry in _hosts.entries) {
+          final by = entry.value.split(':').first;
+          if (!_documentEditors.containsKey(by)) {
+            offenders.add('host ${entry.key} frames $by, which has no run');
+          }
+        }
         for (final entry in _coveredBy.entries) {
           final by = entry.value.split(':').first;
           if (!_documentEditors.containsKey(by)) {
@@ -230,7 +254,11 @@ void main() {
     test('EC-3: every register entry names a document editor of the repo', () {
       if (!reachable()) return;
       final stale = [
-        for (final name in {..._documentEditors.keys, ..._coveredBy.keys})
+        for (final name in {
+          ..._documentEditors.keys,
+          ..._coveredBy.keys,
+          ..._hosts.keys,
+        })
           if (!editors.containsKey(name) || isSurface(name)) name,
       ];
       expect(stale, isEmpty, reason: 'Gone or now a surface: delete them.');
